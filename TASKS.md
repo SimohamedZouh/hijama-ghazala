@@ -22,12 +22,12 @@
 
 ## Étape 1 — Fondations du design « عطّار من الأطلس »
 - Skills : `design-atlas` — Docs : `02-direction-design.md`
-- [ ] Tokens Tailwind v4 dans `globals.css` (`@theme`) : couleurs, polices, rayon 8px
-- [ ] Polices Reem Kufi (titres) + Tajawal (texte) via `next/font/google`, sous-ensemble `arabic`
-- [ ] Fond papier `#F3EDE2` + grain/noise global (CSS/SVG, pas d'image lourde)
-- [ ] Composants décor : `TopoLines` (25–30 courbes fermées, SVG généré), `MountainRidges` (5 crêtes + lune), utilitaires `.fluted` (verre cannelé) et `.arch` (photo en arche)
-- [ ] Primitives UI : `Container`, `Section`, `ButtonLink` (primary / whatsapp / outline), `Pill`, `GoldRule`, `PhotoPlaceholder`
-- [ ] Page temporaire `/dev/styleguide` qui montre tout (à supprimer à l'étape 11)
+- [x] Tokens Tailwind v4 dans `globals.css` (`@theme`) : couleurs, polices, rayon 8px
+- [x] Polices Reem Kufi (titres) + Tajawal (texte) via `next/font/google`, sous-ensemble `arabic`
+- [x] Fond papier `#F3EDE2` + grain/noise global (CSS/SVG, pas d'image lourde)
+- [x] Composants décor : `TopoLines` (25–30 courbes fermées, SVG généré), `MountainRidges` (5 crêtes + lune), utilitaires `.fluted` (verre cannelé) et `.arch` (photo en arche)
+- [x] Primitives UI : `Container`, `Section`, `ButtonLink` (primary / whatsapp / outline), `Pill`, `GoldRule`, `PhotoPlaceholder`, `WhatsAppIcon`
+- [x] Page temporaire `/dev/styleguide` qui montre tout (à supprimer à l'étape 11)
 - **Terminé quand** : le styleguide ressemble à la charte sur mobile 375px et desktop 1280px.
 
 ## Étape 2 — Modèle de contenu
@@ -112,10 +112,19 @@
 
 ## Journal
 <!-- L'agent ajoute ici, après chaque étape : date, ce qui a été fait, points ouverts. -->
+- **2026-11-29 — Étape 1 terminée** :
+  - Tokens Tailwind v4 configurés dans `globals.css` (`@theme` avec palette : teal, teal-deep, teal-mist, gold, leaf, paper, paper-2, ink, line, wa, caution, et polices).
+  - Polices Reem Kufi (titres) et Tajawal (texte) intégrées via `next/font/google` avec `subsets: ["arabic", "latin"]`.
+  - Fond papier `#F3EDE2` et grain global en SVG fractal noise (8 % opacité, mix-blend-mode multiply).
+  - Utilitaires CSS : `.tbc` (placeholder pointillé doré), `.fluted` (effet verre cannelé avec flou de 6px), `.arch` (arche architecturale marocaine), `.leader` (pointillé apothicaire pour menus de prix).
+  - Composants décor SVG déterministes : `TopoLines` (28 courbes fermées, tons gold et cream) et `MountainRidges` (5 crêtes de montagne de l'Ourika + lune).
+  - Primitives UI : `Container`, `Section`, `ButtonLink` (3 variantes sans ombre), `Pill`, `GoldRule`, `PhotoPlaceholder`, `WhatsAppIcon`.
+  - Page `/dev/styleguide` créée pour visualiser l'ensemble sur mobile (375px) et desktop (1280px).
+  - Builds et tests : `npm run lint` (0 erreurs), `npm run typecheck` (0 erreurs), `npm run build` (0 erreurs). Points ouverts : aucun.
 - **2026-11-29 — Étape 0 terminée** :
   - Initialisation de Next.js 16.4.6 avec Turbopack, App Router, TypeScript, Tailwind CSS v4, ESLint.
   - Dépendances installées : `lucide-react`, `clsx`, `tailwind-merge`, `react-hook-form`, `zod`, `@hookform/resolvers`, `prettier`, `prettier-plugin-tailwindcss`.
   - Fichiers de configuration ajoutés (`.prettierrc`, `.editorconfig`, `.env.example`, `.env.local`, `.vscode/extensions.json`).
   - Nettoyage des démos, configuration de `src/app/layout.tsx` (`lang="ar" dir="rtl"`), `src/app/page.tsx` (slogan du centre), utilitaire `src/lib/cn.ts`.
   - Vérifications réussies : `npm run lint`, `npm run typecheck`, `npm run build` (0 erreurs).
-  - Dépôt Git initialisé et commit initial créé. Points ouverts : aucun pour l'étape 0.
+  - Dépôt Git initialisé et commit initial créé. Points ouverts : aucun.
