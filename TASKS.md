@@ -51,10 +51,10 @@
 
 ## Étape 4 — Réservation par WhatsApp
 - Skills : `reservation-whatsapp` — Docs : `04` § Réservation
-- [ ] Formulaire client (react-hook-form + zod) : nom, téléphone marocain, service, homme/femme, jour, créneau, note, case « اطلعت على الموانع »
-- [ ] Encart du service choisi (prix + durée + « الصيام ساعتين » pour la hijama), note « معالِجة » si femme
-- [ ] Envoi → message WhatsApp pré-rempli au format défini → écran de succès (récapitulatif + rappel avant séance)
-- [ ] Paramètre `?service=` pour pré-sélectionner depuis les pages service
+- [x] Formulaire client (react-hook-form + zod) : nom, téléphone marocain, service, homme/femme, jour, créneau, note, case « اطلعت على الموانع »
+- [x] Encart du service choisi (prix + durée + « الصيام ساعتين » pour la hijama), note « معالِجة » si femme
+- [x] Envoi → message WhatsApp pré-rempli au format défini → écran de succès (récapitulatif + rappel avant séance)
+- [x] Paramètre `?service=` pour pré-sélectionner depuis les pages service
 - **Terminé quand** : test réel sur téléphone, le message arrive lisible sur le WhatsApp du centre.
 
 ## Étape 5 — Page d'accueil
@@ -112,6 +112,13 @@
 
 ## Journal
 <!-- L'agent ajoute ici, après chaque étape : date, ce qui a été fait, points ouverts. -->
+- **2026-11-29 — Étape 4 terminée (code)** :
+  - `src/content/booking.ts` : tous les textes du formulaire, options des 4 services (nom, prix, durée, rappel jeûne), alias pour `?service=` (id anglais ou nom arabe).
+  - `src/lib/whatsapp.ts` : `whatsappLink`, `bookingMessage` (format de la skill), `timeSlots` (09:00 → 18:30, pas de 30 min depuis `site.booking`), `formatDateAr` (ex. « الجمعة، 27 نونبر 2026 »).
+  - `src/components/booking/BookingForm.tsx` (client, react-hook-form + zod 4 + `useWatch`) : champs, bascule رجل/امرأة, puces horaires `dir="ltr"`, case contre-indications liée à `/services/hijama#contraindications`, erreurs en arabe (`role="alert"`, `aria-invalid`), encart du service, écran de succès façon reçu + rappel avant séance + « إعادة فتح واتساب ».
+  - `/booking` : formulaire complet dans le shell statique, `useSearchParams` isolé dans `<Suspense>` (Cache Components).
+  - Vérifications : `tsc` 0 erreur, `npm run lint` 0 erreur, `npm run build` OK (13 routes statiques), `/booking` répond 200 avec le formulaire dans le HTML.
+  - Points ouverts : test visuel navigateur impossible (outil navigateur bloqué : Node 22.11 < 22.12 requis) ; **test réel sur téléphone à faire par Mohamed** ; horaires de réservation 09:00–21:00 vs 09:00–19:00 toujours à confirmer (doc 06).
 - **2026-11-29 — Étape 3 terminée** :
   - Composant `Header` collant avec navigation desktop et tiroir mobile animé, liens actifs, logo typographique et bouton d'action « احجز موعدك ».
   - Composant `Footer` en fond `teal-deep` avec courbes topographiques `cream`, colonnes liens rapides, horaires d'ouverture, réseaux sociaux, avertissement légal obligatoire et copyright statique 2026.

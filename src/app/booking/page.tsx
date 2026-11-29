@@ -1,32 +1,33 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { TopoLines } from "@/components/decor/TopoLines";
+import { BookingForm } from "@/components/booking/BookingForm";
+import { BookingFormWithParams } from "@/components/booking/BookingFormWithParams";
+import { bookingContent } from "@/content/booking";
 import { siteConfig } from "@/content/site";
 
 export const metadata = {
-  title: `حجز موعد | ${siteConfig.name}`,
-  description: "احجز موعدك لخدمات الحجامة والتدليك والرقية والحصة الشاملة عبر واتساب مباشرة.",
+  title: `${bookingContent.hero.title} | ${siteConfig.name}`,
+  description: siteConfig.booking.reassurance,
 };
 
 export default function BookingPage() {
   return (
     <main>
-      <Section className="relative overflow-hidden bg-paper-2 border-b border-line">
+      <Section className="relative overflow-hidden border-b border-line bg-paper-2">
         <TopoLines tone="gold" className="opacity-30" />
-        <Container className="relative z-10 text-center py-12">
-          <h1 className="text-3xl md:text-5xl font-bold mb-4">حجز موعد</h1>
-          <p className="text-lg text-ink/80 max-w-2xl mx-auto">
-            {siteConfig.booking.reassurance}
-          </p>
+        <Container className="relative z-10 py-10 text-center md:py-14">
+          <h1 className="mb-3 text-3xl font-bold md:text-5xl">{bookingContent.hero.title}</h1>
+          <p className="mx-auto max-w-2xl text-lg text-ink/80">{bookingContent.hero.reassurance}</p>
         </Container>
       </Section>
 
       <Section>
-        <Container className="text-center py-12">
-          <p className="text-sm text-ink/70">
-            [سيتم بناء نموذج الحجز التفاعلي في المرحلة 4]
-          </p>
+        <Container className="max-w-2xl py-8 md:py-12">
+          <Suspense fallback={<BookingForm />}>
+            <BookingFormWithParams />
+          </Suspense>
         </Container>
       </Section>
     </main>
