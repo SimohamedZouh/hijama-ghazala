@@ -32,11 +32,11 @@
 
 ## Étape 2 — Modèle de contenu
 - Skills : `modele-contenu` — Docs : `01`, `03`, `06`
-- [ ] `src/content/site.ts` (infos, contact, horaires, réseaux, propriétaire, principes, avis, avertissement)
-- [ ] `src/content/services.ts` (3 services, détails hijama/massage/roqya, offre complète, bientôt)
-- [ ] `src/content/faq.ts` (questions groupées en 4 thèmes), `home.ts`, `nav.ts`
-- [ ] Composant `<Text>` qui rend chaque `[...]` en placeholder visible (classe `.tbc`)
-- [ ] Aucune donnée inventée — vérifier chaque ligne contre `docs/01-infos-centre.md`
+- [x] `src/content/site.ts` (infos, contact, horaires, réseaux, propriétaire, principes, avis, avertissement)
+- [x] `src/content/services.ts` (3 services, détails hijama/massage/roqya, offre complète, bientôt)
+- [x] `src/content/faq.ts` (questions groupées en 4 thèmes), `home.ts`, `nav.ts`
+- [x] Composant `<Text>` qui rend chaque `[...]` en placeholder visible (classe `.tbc`)
+- [x] Aucune donnée inventée — vérifier chaque ligne contre `docs/01-infos-centre.md`
 - **Terminé quand** : `tsc` passe et une recherche de `[للتأكيد` liste exactement les points de `06-points-a-confirmer.md`.
 
 ## Étape 3 — Layout global
@@ -112,6 +112,12 @@
 
 ## Journal
 <!-- L'agent ajoute ici, après chaque étape : date, ce qui a été fait, points ouverts. -->
+- **2026-11-29 — Étape 2 terminée** :
+  - Création du modèle de contenu dans `src/content/` (`site.ts`, `services.ts`, `faq.ts`, `home.ts`, `nav.ts`).
+  - Implémentation du composant `Text` (`src/components/ui/Text.tsx`) qui rend automatiquement tout `[للتأكيد: ...]` dans un encadré visible avec la classe `.tbc`.
+  - Intégrité stricte des données : aucune information ni avis inventé ; conformité mot pour mot avec `docs/01-infos-centre.md` et `docs/03-contenu-detaille.md`.
+  - La recherche de `[للتأكيد` correspond exactement aux informations en attente listées dans `docs/06-points-a-confirmer.md`.
+  - Vérifications réussies : `npm run typecheck` (0 erreurs), `npm run lint` (0 erreurs), `npm run build` (0 erreurs). Points ouverts : informations à confirmer avec le propriétaire (consignées dans `06-points-a-confirmer.md`).
 - **2026-11-29 — Étape 1 terminée** :
   - Tokens Tailwind v4 configurés dans `globals.css` (`@theme` avec palette : teal, teal-deep, teal-mist, gold, leaf, paper, paper-2, ink, line, wa, caution, et polices).
   - Polices Reem Kufi (titres) et Tajawal (texte) intégrées via `next/font/google` avec `subsets: ["arabic", "latin"]`.
