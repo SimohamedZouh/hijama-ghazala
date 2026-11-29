@@ -1,0 +1,114 @@
+# TASKS.md — Construction du site, étape par étape
+
+> **Règle pour l'agent** : faire UNE étape à la fois, dans l'ordre. Avant de coder, lire les
+> skills et docs indiqués. À la fin : `npm run lint` + `npm run build` sans erreur, cocher les
+> cases, écrire 3–5 lignes dans « Journal » en bas de ce fichier, puis **s'arrêter** et attendre
+> la validation de Mohamed.
+>
+> **Pour Mohamed** : tapez `/etape-suivante` dans Antigravity, ou écrivez : « Exécute l'étape N de TASKS.md ».
+
+---
+
+## Étape 0 — Créer le projet Next.js
+- Skills : `initialiser-projet`
+- [ ] Projet créé avec la **dernière** version de Next.js (`create-next-app@latest`), TypeScript, Tailwind v4, ESLint, App Router, `src/`, alias `@/*`, Turbopack
+- [ ] Fichiers du kit conservés (`AGENTS.md`, `TASKS.md`, `docs/`, `.agents/`, `assets/`)
+- [ ] Dépendances ajoutées : lucide-react, clsx, tailwind-merge, react-hook-form, zod, @hookform/resolvers ; dev : prettier, prettier-plugin-tailwindcss
+- [ ] `.prettierrc`, `.editorconfig`, `.env.example` (`NEXT_PUBLIC_SITE_URL`), `.vscode/extensions.json`
+- [ ] Fichiers de démo supprimés (SVG de `public/`, contenu de `page.tsx`)
+- [ ] `git init` + premier commit
+- **Terminé quand** : `npm run dev` affiche une page vide en arabe RTL, build OK.
+- Prompt : « Exécute l'étape 0 de TASKS.md en suivant la skill initialiser-projet. »
+
+## Étape 1 — Fondations du design « عطّار من الأطلس »
+- Skills : `design-atlas` — Docs : `02-direction-design.md`
+- [ ] Tokens Tailwind v4 dans `globals.css` (`@theme`) : couleurs, polices, rayon 8px
+- [ ] Polices Reem Kufi (titres) + Tajawal (texte) via `next/font/google`, sous-ensemble `arabic`
+- [ ] Fond papier `#F3EDE2` + grain/noise global (CSS/SVG, pas d'image lourde)
+- [ ] Composants décor : `TopoLines` (25–30 courbes fermées, SVG généré), `MountainRidges` (5 crêtes + lune), utilitaires `.fluted` (verre cannelé) et `.arch` (photo en arche)
+- [ ] Primitives UI : `Container`, `Section`, `ButtonLink` (primary / whatsapp / outline), `Pill`, `GoldRule`, `PhotoPlaceholder`
+- [ ] Page temporaire `/dev/styleguide` qui montre tout (à supprimer à l'étape 11)
+- **Terminé quand** : le styleguide ressemble à la charte sur mobile 375px et desktop 1280px.
+
+## Étape 2 — Modèle de contenu
+- Skills : `modele-contenu` — Docs : `01`, `03`, `06`
+- [ ] `src/content/site.ts` (infos, contact, horaires, réseaux, propriétaire, principes, avis, avertissement)
+- [ ] `src/content/services.ts` (3 services, détails hijama/massage/roqya, offre complète, bientôt)
+- [ ] `src/content/faq.ts` (questions groupées en 4 thèmes), `home.ts`, `nav.ts`
+- [ ] Composant `<Text>` qui rend chaque `[...]` en placeholder visible (classe `.tbc`)
+- [ ] Aucune donnée inventée — vérifier chaque ligne contre `docs/01-infos-centre.md`
+- **Terminé quand** : `tsc` passe et une recherche de `[للتأكيد` liste exactement les points de `06-points-a-confirmer.md`.
+
+## Étape 3 — Layout global
+- Skills : `construire-section`, `design-atlas`
+- [ ] `layout.tsx` : `lang="ar" dir="rtl"`, métadonnées de base, polices
+- [ ] `Header` collant (logo à droite, menu, bouton « احجز موعدك », menu mobile sans JS lourd)
+- [ ] `Footer` (fond teal profond + lignes topo crème, liens, horaires, réseaux, avertissement)
+- [ ] Bouton WhatsApp flottant en bas à gauche
+- [ ] `MobileStickyBar` (prix + « احجز الآن ») réutilisable pour les pages service
+- [ ] Routes vides créées : `/about`, `/services/hijama`, `/services/massage`, `/services/ruqya`, `/offers/comprehensive`, `/booking`, `/faq`, `/contact`, `not-found`
+- **Terminé quand** : navigation complète au clavier et sur mobile, sans 404.
+
+## Étape 4 — Réservation par WhatsApp
+- Skills : `reservation-whatsapp` — Docs : `04` § Réservation
+- [ ] Formulaire client (react-hook-form + zod) : nom, téléphone marocain, service, homme/femme, jour, créneau, note, case « اطلعت على الموانع »
+- [ ] Encart du service choisi (prix + durée + « الصيام ساعتين » pour la hijama), note « معالِجة » si femme
+- [ ] Envoi → message WhatsApp pré-rempli au format défini → écran de succès (récapitulatif + rappel avant séance)
+- [ ] Paramètre `?service=` pour pré-sélectionner depuis les pages service
+- **Terminé quand** : test réel sur téléphone, le message arrive lisible sur le WhatsApp du centre.
+
+## Étape 5 — Page d'accueil
+- Skills : `construire-section`, `jours-sunna`, `design-atlas` — Docs : `04` § Accueil, `03` §1
+- Construire **une section à la fois**, dans cet ordre, en montrant le résultat entre chaque :
+- [ ] Hero (slogan, sous-titre, 2 boutons, lignes topo denses, 4 badges de confiance)
+- [ ] « زيارتك الأولى خطوة بخطوة » (6 étapes + photo en arche avec verre cannelé)
+- [ ] Services en liste d'apothicaire (vignettes arche, pastille, prix doré) + avertissement « علاجات تكميلية »
+- [ ] Offre « الحصة الشاملة 150 درهم » + ligne d'économie
+- [ ] « نظافتك أولويتنا »
+- [ ] Propriétaire (photo, grand « 10 » doré, histoire en placeholder, 3 vignettes certificats)
+- [ ] Bande de chiffres (10 / 2020 / +30 / 3)
+- [ ] Jours sunna (3 prochaines dates hégiriennes + grégoriennes) + horaires en tableau
+- [ ] Avis : « 5.0 ★ +30 » + cartes placeholder (jamais d'avis inventés)
+- [ ] « من قلب أوريكة » (MountainRidges + bouton Google Maps)
+- [ ] FAQ (4 questions) + contact + carte
+- **Terminé quand** : la page suit exactement l'ordre de `04` § Accueil.
+
+## Étape 6 — Page Hijama
+- Skills : `construire-section` — Docs : `04` § Hijama, `03` §2
+- [ ] Hero + 3 puces, déroulé en 4 étapes, « ماذا ستشعر به؟ », types, tableau « بعد الحجامة »
+- [ ] Encadré contre-indications (`id="contraindications"`, bordure `#8A3B2A`, pas de rouge vif)
+- [ ] Séances recommandées, jours sunna, hygiène, « ماذا تحضر معك؟ », lien offre complète
+- [ ] `MobileStickyBar` « 100 درهم »
+
+## Étape 7 — Massage, Roqya, Offre complète
+- Skills : `construire-section` — Docs : `04` § Massage, Roqya, Offre complète, `03` §3–5
+- [ ] Massage : liste de prix façon menu (pointillés dorés), types, huiles (placeholders)
+- [ ] Roqya : ton plus sobre, ornement géométrique discret au lieu des lignes topo, pas de photo de personnes, prix « يُحدد بعد التشخيص »
+- [ ] Offre complète : hero teal + « 150 درهم » doré, 4 étapes avec durées, « لماذا هي أوفر؟ »
+
+## Étape 8 — Page « من نحن »
+- Docs : `04` § À propos, `03` §1.ج
+- [ ] Hero façade, « قصتنا » asymétrique, formation/certificats, chiffres dorés, thérapeute femme, principes, bande Ourika
+
+## Étape 9 — FAQ et Contact
+- Docs : `04` § FAQ et Contact, `03` §6–7
+- [ ] FAQ : recherche + accordéon (`<details>`) groupé en 4 thèmes, lignes dorées, carte « لم تجد جوابك؟ »
+- [ ] Contact : bande Ourika, liste de contact, horaires, « كيف تصل », carte Google Maps (iframe chargée au clic)
+
+## Étape 10 — SEO local, performances, vraies photos
+- Skills : `seo-local`
+- [ ] Métadonnées par page, Open Graph, `sitemap.ts`, `robots.ts`, `manifest`, favicon depuis le logo
+- [ ] JSON-LD `LocalBusiness` (adresse, téléphone, horaires, géo) + `FAQPage`
+- [ ] Photos de `assets/photos/` optimisées dans `public/images/` avec `next/image` et `alt` en arabe
+- [ ] Lighthouse mobile ≥ 90 partout
+
+## Étape 11 — Vérification finale et mise en ligne
+- Skills : `verification-qualite`, `deploiement-vercel`
+- [ ] Checklist QA complète, styleguide supprimé, placeholders listés pour le propriétaire
+- [ ] Déploiement Vercel + domaine + `NEXT_PUBLIC_SITE_URL`
+- [ ] Fiche Google Business : ajouter le lien du site
+
+---
+
+## Journal
+<!-- L'agent ajoute ici, après chaque étape : date, ce qui a été fait, points ouverts. -->
