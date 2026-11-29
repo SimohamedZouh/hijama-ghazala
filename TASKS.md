@@ -11,12 +11,12 @@
 
 ## Étape 0 — Créer le projet Next.js
 - Skills : `initialiser-projet`
-- [ ] Projet créé avec la **dernière** version de Next.js (`create-next-app@latest`), TypeScript, Tailwind v4, ESLint, App Router, `src/`, alias `@/*`, Turbopack
-- [ ] Fichiers du kit conservés (`AGENTS.md`, `TASKS.md`, `docs/`, `.agents/`, `assets/`)
-- [ ] Dépendances ajoutées : lucide-react, clsx, tailwind-merge, react-hook-form, zod, @hookform/resolvers ; dev : prettier, prettier-plugin-tailwindcss
-- [ ] `.prettierrc`, `.editorconfig`, `.env.example` (`NEXT_PUBLIC_SITE_URL`), `.vscode/extensions.json`
-- [ ] Fichiers de démo supprimés (SVG de `public/`, contenu de `page.tsx`)
-- [ ] `git init` + premier commit
+- [x] Projet créé avec la **dernière** version de Next.js (`create-next-app@latest` 16.4.6), TypeScript, Tailwind v4, ESLint, App Router, `src/`, alias `@/*`, Turbopack
+- [x] Fichiers du kit conservés (`AGENTS.md`, `TASKS.md`, `docs/`, `.agents/`, `assets/`)
+- [x] Dépendances ajoutées : lucide-react, clsx, tailwind-merge, react-hook-form, zod, @hookform/resolvers ; dev : prettier, prettier-plugin-tailwindcss
+- [x] `.prettierrc`, `.editorconfig`, `.env.example` (`NEXT_PUBLIC_SITE_URL`), `.vscode/extensions.json`
+- [x] Fichiers de démo supprimés (SVG de `public/`, contenu de `page.tsx`)
+- [x] `git init` + premier commit
 - **Terminé quand** : `npm run dev` affiche une page vide en arabe RTL, build OK.
 - Prompt : « Exécute l'étape 0 de TASKS.md en suivant la skill initialiser-projet. »
 
@@ -112,3 +112,10 @@
 
 ## Journal
 <!-- L'agent ajoute ici, après chaque étape : date, ce qui a été fait, points ouverts. -->
+- **2026-11-29 — Étape 0 terminée** :
+  - Initialisation de Next.js 16.4.6 avec Turbopack, App Router, TypeScript, Tailwind CSS v4, ESLint.
+  - Dépendances installées : `lucide-react`, `clsx`, `tailwind-merge`, `react-hook-form`, `zod`, `@hookform/resolvers`, `prettier`, `prettier-plugin-tailwindcss`.
+  - Fichiers de configuration ajoutés (`.prettierrc`, `.editorconfig`, `.env.example`, `.env.local`, `.vscode/extensions.json`).
+  - Nettoyage des démos, configuration de `src/app/layout.tsx` (`lang="ar" dir="rtl"`), `src/app/page.tsx` (slogan du centre), utilitaire `src/lib/cn.ts`.
+  - Vérifications réussies : `npm run lint`, `npm run typecheck`, `npm run build` (0 erreurs).
+  - Dépôt Git initialisé et commit initial créé. Points ouverts : aucun pour l'étape 0.
