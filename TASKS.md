@@ -41,12 +41,12 @@
 
 ## Étape 3 — Layout global
 - Skills : `construire-section`, `design-atlas`
-- [ ] `layout.tsx` : `lang="ar" dir="rtl"`, métadonnées de base, polices
-- [ ] `Header` collant (logo à droite, menu, bouton « احجز موعدك », menu mobile sans JS lourd)
-- [ ] `Footer` (fond teal profond + lignes topo crème, liens, horaires, réseaux, avertissement)
-- [ ] Bouton WhatsApp flottant en bas à gauche
-- [ ] `MobileStickyBar` (prix + « احجز الآن ») réutilisable pour les pages service
-- [ ] Routes vides créées : `/about`, `/services/hijama`, `/services/massage`, `/services/ruqya`, `/offers/comprehensive`, `/booking`, `/faq`, `/contact`, `not-found`
+- [x] `layout.tsx` : `lang="ar" dir="rtl"`, métadonnées de base, polices
+- [x] `Header` collant (logo à droite, menu, bouton « احجز موعدك », menu mobile sans JS lourd)
+- [x] `Footer` (fond teal profond + lignes topo crème, liens, horaires, réseaux, avertissement)
+- [x] Bouton WhatsApp flottant en bas à gauche
+- [x] `MobileStickyBar` (prix + « احجز الآن ») réutilisable pour les pages service
+- [x] Routes vides créées : `/about`, `/services/hijama`, `/services/massage`, `/services/ruqya`, `/offers/comprehensive`, `/booking`, `/faq`, `/contact`, `not-found`
 - **Terminé quand** : navigation complète au clavier et sur mobile, sans 404.
 
 ## Étape 4 — Réservation par WhatsApp
@@ -112,6 +112,15 @@
 
 ## Journal
 <!-- L'agent ajoute ici, après chaque étape : date, ce qui a été fait, points ouverts. -->
+- **2026-11-29 — Étape 3 terminée** :
+  - Composant `Header` collant avec navigation desktop et tiroir mobile animé, liens actifs, logo typographique et bouton d'action « احجز موعدك ».
+  - Composant `Footer` en fond `teal-deep` avec courbes topographiques `cream`, colonnes liens rapides, horaires d'ouverture, réseaux sociaux, avertissement légal obligatoire et copyright statique 2026.
+  - Composant `WhatsAppFloat` fixé en bas à gauche avec icône WhatsApp officielle, accessible avec `aria-label`.
+  - Composant `MobileStickyBar` prêt pour les fiches services (prix + CTA réservation directe).
+  - Intégration de l'agencement global dans `src/app/layout.tsx`.
+  - Création de l'ensemble des routes du site pour éliminer les erreurs 404 (`/about`, `/services/hijama`, `/services/massage`, `/services/ruqya`, `/offers/comprehensive`, `/booking`, `/faq`, `/contact`, `not-found`).
+  - Support de `onClick` dans `ButtonLink` pour la navigation mobile.
+  - Vérifications réussies : `npm run typecheck` (0 erreurs), `npm run lint` (0 erreurs), `npm run build` (0 erreurs, 13 routes statiques générées sans erreur). Points ouverts : aucun.
 - **2026-11-29 — Étape 2 terminée** :
   - Création du modèle de contenu dans `src/content/` (`site.ts`, `services.ts`, `faq.ts`, `home.ts`, `nav.ts`).
   - Implémentation du composant `Text` (`src/components/ui/Text.tsx`) qui rend automatiquement tout `[للتأكيد: ...]` dans un encadré visible avec la classe `.tbc`.

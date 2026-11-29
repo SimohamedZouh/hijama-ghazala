@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Reem_Kufi, Tajawal } from "next/font/google";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import "./globals.css";
 
 const reemKufi = Reem_Kufi({
@@ -32,7 +35,12 @@ export default function RootLayout({
       dir="rtl"
       className={`${reemKufi.variable} ${tajawal.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        <Header />
+        <div className="flex-1">{children}</div>
+        <Footer />
+        <WhatsAppFloat />
+      </body>
     </html>
   );
 }

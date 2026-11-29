@@ -8,6 +8,7 @@ interface ButtonLinkProps {
   variant?: "primary" | "whatsapp" | "outline";
   className?: string;
   external?: boolean;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 }
 
 export function ButtonLink({
@@ -16,6 +17,7 @@ export function ButtonLink({
   variant = "primary",
   className,
   external = false,
+  onClick,
 }: ButtonLinkProps) {
   const baseClasses =
     "inline-flex items-center justify-center gap-2 rounded-[8px] px-6 py-3.5 text-base font-medium transition-colors cursor-pointer select-none border border-transparent";
@@ -32,6 +34,7 @@ export function ButtonLink({
     return (
       <a
         href={href}
+        onClick={onClick}
         className={combinedClasses}
         target={href.startsWith("tel:") ? undefined : "_blank"}
         rel={href.startsWith("tel:") ? undefined : "noopener noreferrer"}
@@ -42,7 +45,7 @@ export function ButtonLink({
   }
 
   return (
-    <Link href={href} className={combinedClasses}>
+    <Link href={href} onClick={onClick} className={combinedClasses}>
       {children}
     </Link>
   );
