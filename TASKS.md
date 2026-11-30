@@ -116,15 +116,20 @@
 ## Étape 11 — Vérification finale et mise en ligne
 
 - Skills : `verification-qualite`, `deploiement-vercel`
-- [ ] Checklist QA complète, styleguide supprimé, placeholders listés pour le propriétaire
-- [ ] Déploiement Vercel + domaine + `NEXT_PUBLIC_SITE_URL`
-- [ ] Fiche Google Business : ajouter le lien du site
+- [x] Checklist QA complète, styleguide supprimé, placeholders listés pour le propriétaire
+- [ ] Déploiement Vercel + domaine + `NEXT_PUBLIC_SITE_URL` *(à faire par Mohamed depuis GitHub/Vercel)*
+- [ ] Fiche Google Business : ajouter le lien du site *(après mise en ligne)*
 
 ---
 
 ## Journal
 
 <!-- L'agent ajoute ici, après chaque étape : date, ce qui a été fait, points ouverts. -->
+- **2026-11-30 — Étape 11 (QA finale) terminée** :
+  - Audit qualité complet sur `src/` : 0 mot médical interdit (`طبية`, `يشفي`, `يعالج`, `مضمون`), 0 phrase interdite de la règle 02, 0 `any` / `@ts-ignore` / `console.log`, 0 blanc pur, 0 ombre (correction de `shadow-lg` supprimé de `WhatsAppFloat.tsx`).
+  - Suppression de `src/app/dev/styleguide` et régénération propre des types Next.js (`npx next typegen`).
+  - Vérifications finales : `npm run typecheck` (0 erreur), `npm run lint` (0 erreur), `npm run build` (0 erreur, 17/17 routes générées).
+  - Points ouverts pour Mohamed : mise en ligne sur GitHub + Vercel (`NEXT_PUBLIC_SITE_URL`), ajout du lien sur Google Business, dépôt des vraies photos dans `assets/photos/` et confirmation des points listés dans `docs/06-points-a-confirmer.md`.
 - **2026-11-30 — Étape 10 (SEO local) terminée** :
   - `src/lib/seo.ts` + `src/components/seo/JsonLd.tsx` : JSON-LD `HealthAndBeautyBusiness` (injecté dans `layout.tsx`, sans `geo` inventé ni `aggregateRating`) et `FAQPage` (injecté dans `/faq`, uniquement les réponses confirmées sans `[للتأكيد]`).
   - Métadonnées enrichies dans `src/app/layout.tsx` (`metadataBase`, `title.template` « `%s | مركز أبو أويس` », `openGraph` `ar_MA`, `twitter`, `canonical`) et descriptions uniques mentionnant أوريكة / مراكش sur toutes les pages.
