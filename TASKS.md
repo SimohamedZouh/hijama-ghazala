@@ -88,7 +88,7 @@
 
 ## Étape 8 — Page « من نحن »
 - Docs : `04` § À propos, `03` §1.ج
-- [ ] Hero façade, « قصتنا » asymétrique, formation/certificats, chiffres dorés, thérapeute femme, principes, bande Ourika
+- [x] Hero façade, « قصتنا » asymétrique, formation/certificats, chiffres dorés, thérapeute femme, principes, bande Ourika
 
 ## Étape 9 — FAQ et Contact
 - Docs : `04` § FAQ et Contact, `03` §6–7
@@ -112,6 +112,10 @@
 
 ## Journal
 <!-- L'agent ajoute ici, après chaque étape : date, ce qui a été fait, points ouverts. -->
+- **2026-11-30 — Étape 8 terminée** :
+  - `src/content/about.ts` : contenu et libellés de `/about` strictement issus de `docs/01`, `docs/03` (§1.ج) et `docs/04` (§ À propos).
+  - `/about` (`src/app/about/page.tsx`) : hero façade en `teal-deep` + lignes topo crème + dégradé teal, « قصتنا » asymétrique avec portrait débordant la section, « التكوين والشهادات » en cartes papier sans ombre, bande de chiffres dorés (`2020 / 10 / [للتأكيد: عدد الجلسات] / +30`), section « المعالِجة » avec arche + verre cannelé et mention « استقبال النساء بالموعد », « مبادئنا » en liste à filets dorés (4 principes) + avertissement légal, bande « من قلب أوريكة » (`OurikaSection`).
+  - Vérifications : `npm run typecheck` (0 erreur), `npm run lint` (0 erreur), `npm run build` (0 erreur, 13 routes statiques). Points ouverts : aucun.
 - **2026-11-30 — Étape 7 terminée** :
   - `src/content/services-pages.ts` : contenu et libellés des 3 pages (Massage, Roqya, Offre complète) alignés sur `docs/03` §3–5 et `docs/04`.
   - `src/components/decor/GeometricOrnament.tsx` : motif géométrique islamique octogonal discret (SVG pur) réservé à la page Roqya au lieu des lignes topographiques.
