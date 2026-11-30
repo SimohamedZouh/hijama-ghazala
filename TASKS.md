@@ -92,8 +92,8 @@
 
 ## Étape 9 — FAQ et Contact
 - Docs : `04` § FAQ et Contact, `03` §6–7
-- [ ] FAQ : recherche + accordéon (`<details>`) groupé en 4 thèmes, lignes dorées, carte « لم تجد جوابك؟ »
-- [ ] Contact : bande Ourika, liste de contact, horaires, « كيف تصل », carte Google Maps (iframe chargée au clic)
+- [x] FAQ : recherche + accordéon (`<details>`) groupé en 4 thèmes, lignes dorées, carte « لم تجد جوابك؟ »
+- [x] Contact : bande Ourika, liste de contact, horaires, « كيف تصل », carte Google Maps (iframe chargée au clic)
 
 ## Étape 10 — SEO local, performances, vraies photos
 - Skills : `seo-local`
@@ -112,6 +112,11 @@
 
 ## Journal
 <!-- L'agent ajoute ici, après chaque étape : date, ce qui a été fait, points ouverts. -->
+- **2026-11-30 — Étape 9 terminée** :
+  - `src/content/faq-contact.ts` : libellés centralisés pour `/faq` et `/contact`.
+  - `/faq` (`src/components/faq/FaqAccordion.tsx` + `src/app/faq/page.tsx`) : barre de recherche filtrante en temps réel, accordéon `<details>` groupé sous 4 titres dorés (`عن الحجامة` / `قبل وبعد الجلسة` / `النساء` / `الحجز والأسعار`), filets dorés sans cartes, réponses rendues via `<Text>` (placeholders visibles), carte finale « لم تجد جوابك؟ » + WhatsApp.
+  - `/contact` (`src/app/contact/page.tsx`) : bande Ourika (`MountainRidges`) en haut, liste de contact à filets dorés (téléphone, WhatsApp, adresse, e-mail), tableau d'horaires, réseaux sociaux, section « كيف تصل » (من مراكش / علامة مميزة / موقف السيارات / طرق الدفع / اللغات avec placeholders), carte Google Maps chargée au clic (`MapEmbed`) et CTA de réservation.
+  - Vérifications : `npm run typecheck` (0 erreur), `npm run lint` (0 erreur), `npm run build` (0 erreur, 13 routes statiques). Points ouverts : aucun.
 - **2026-11-30 — Étape 8 terminée** :
   - `src/content/about.ts` : contenu et libellés de `/about` strictement issus de `docs/01`, `docs/03` (§1.ج) et `docs/04` (§ À propos).
   - `/about` (`src/app/about/page.tsx`) : hero façade en `teal-deep` + lignes topo crème + dégradé teal, « قصتنا » asymétrique avec portrait débordant la section, « التكوين والشهادات » en cartes papier sans ombre, bande de chiffres dorés (`2020 / 10 / [للتأكيد: عدد الجلسات] / +30`), section « المعالِجة » avec arche + verre cannelé et mention « استقبال النساء بالموعد », « مبادئنا » en liste à filets dorés (4 principes) + avertissement légal, bande « من قلب أوريكة » (`OurikaSection`).

@@ -1,118 +1,184 @@
 import React from "react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { TopoLines } from "@/components/decor/TopoLines";
-import { siteConfig } from "@/content/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { MapEmbed } from "@/components/ui/MapEmbed";
+import { Text } from "@/components/ui/Text";
+import { MountainRidges } from "@/components/decor/MountainRidges";
+import { contactPageContent } from "@/content/faq-contact";
+import { siteConfig } from "@/content/site";
+import { whatsappLink } from "@/lib/whatsapp";
 
-export const metadata = {
-  title: `اتصل بنا | ${siteConfig.name}`,
-  description: "تواصل مع مركز أبو أويس في أوريكة (بوميا) للحجز والاستفسار.",
-};
+export const metadata = contactPageContent.metadata;
 
 export default function ContactPage() {
+  const { hero, infoTitle, infoLabels, hoursTitle, directions, map, socialTitle, socialLinks, cta } =
+    contactPageContent;
+
   return (
     <main>
-      <Section className="relative overflow-hidden bg-paper-2 border-b border-line">
-        <TopoLines tone="gold" className="opacity-30" />
-        <Container className="relative z-10 text-center py-12">
-          <h1 className="text-3xl md:text-5xl font-bold mb-4">اتصل بنا</h1>
-          <p className="text-lg text-ink/80 max-w-2xl mx-auto">
-            مرحباً بكم في مركزنا بأوريكة (بوميا). نسعد باستقبالكم والإجابة عن كل استفساراتكم.
+      {/* Bande Ourika en haut */}
+      <section className="relative overflow-hidden bg-[#C9DCDC]">
+        <MountainRidges className="pointer-events-none absolute inset-0 h-full w-full" />
+        <Container className="relative z-10 pb-36 pt-14 text-center md:pb-48 md:pt-20">
+          <h1 className="text-4xl font-bold text-teal-deep md:text-5xl">{hero.title}</h1>
+          <p className="mx-auto mt-3 max-w-2xl text-lg font-medium text-teal-deep/90">
+            {hero.subtitle}
           </p>
         </Container>
-      </Section>
+      </section>
 
-      <Section>
-        <Container className="max-w-4xl py-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* معلومات التواصل */}
-            <div className="rounded-[8px] border border-line bg-paper-2 p-6 md:p-8 space-y-6">
-              <h2 className="text-2xl font-bold text-teal">معلومات الاتصال</h2>
-              <ul className="space-y-4 text-base">
-                <li className="flex items-start gap-3">
-                  <MapPin size={22} className="text-gold shrink-0 mt-1" />
-                  <div>
-                    <strong className="block text-ink">العنوان:</strong>
-                    <span className="text-sm text-ink/80">{siteConfig.location.address}</span>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Phone size={22} className="text-gold shrink-0 mt-1" />
-                  <div>
-                    <strong className="block text-ink">الهاتف المباشر:</strong>
+      {/* Liste de contact à filets dorés + Horaires en tableau */}
+      <Section className="border-b border-line bg-paper">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-12">
+            {/* Coordonnées en liste à filets */}
+            <div className="lg:col-span-6">
+              <h2 className="mb-6 text-3xl font-bold">{infoTitle}</h2>
+              <dl className="divide-y divide-gold/40 border-y border-gold/40">
+                <div className="py-4">
+                  <dt className="flex items-center gap-2 text-sm text-ink/70">
+                    <Phone className="size-4 text-teal" strokeWidth={1.5} aria-hidden="true" />
+                    {infoLabels.phone}
+                  </dt>
+                  <dd className="mt-1">
                     <a
-                      href={`tel:${siteConfig.contact.phoneDisplay}`}
-                      className="text-teal font-medium hover:underline"
+                      href={`tel:${siteConfig.contact.phoneIntl}`}
                       dir="ltr"
+                      className="inline-block font-display text-xl font-bold tabular-nums text-teal hover:underline"
                     >
                       {siteConfig.contact.phoneDisplay}
                     </a>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <WhatsAppIcon size={22} className="text-wa shrink-0 mt-1" />
-                  <div>
-                    <strong className="block text-ink">واتساب:</strong>
+                  </dd>
+                </div>
+
+                <div className="py-4">
+                  <dt className="flex items-center gap-2 text-sm text-ink/70">
+                    <WhatsAppIcon className="size-4 text-teal" />
+                    {infoLabels.whatsapp}
+                  </dt>
+                  <dd className="mt-1">
                     <a
-                      href={siteConfig.contact.whatsappUrl}
+                      href={whatsappLink()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-teal font-medium hover:underline"
+                      className="font-medium text-teal underline decoration-gold underline-offset-4 hover:text-teal-deep"
                     >
-                      تواصل فوري عبر واتساب
+                      {infoLabels.whatsappText}
                     </a>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Mail size={22} className="text-gold shrink-0 mt-1" />
-                  <div>
-                    <strong className="block text-ink">البريد الإلكتروني:</strong>
+                  </dd>
+                </div>
+
+                <div className="py-4">
+                  <dt className="flex items-center gap-2 text-sm text-ink/70">
+                    <MapPin className="size-4 text-teal" strokeWidth={1.5} aria-hidden="true" />
+                    {infoLabels.address}
+                  </dt>
+                  <dd className="mt-1 text-base font-medium text-ink">
+                    {siteConfig.location.address}
+                  </dd>
+                </div>
+
+                <div className="py-4">
+                  <dt className="flex items-center gap-2 text-sm text-ink/70">
+                    <Mail className="size-4 text-teal" strokeWidth={1.5} aria-hidden="true" />
+                    {infoLabels.email}
+                  </dt>
+                  <dd className="mt-1">
                     <a
                       href={`mailto:${siteConfig.contact.email}`}
-                      className="text-teal font-medium hover:underline text-sm"
+                      dir="ltr"
+                      className="inline-block text-base text-teal hover:underline"
                     >
                       {siteConfig.contact.email}
                     </a>
-                  </div>
-                </li>
-              </ul>
+                  </dd>
+                </div>
+              </dl>
             </div>
 
-            {/* أوقات العمل */}
-            <div className="rounded-[8px] border border-line bg-paper-2 p-6 md:p-8 space-y-6 flex flex-col justify-between">
-              <div>
-                <h2 className="text-2xl font-bold text-teal flex items-center gap-2 mb-4">
-                  <Clock size={24} className="text-gold" />
-                  <span>أوقات العمل</span>
-                </h2>
-                <div className="space-y-3 text-sm text-ink/85">
-                  <p className="text-base font-bold text-teal">{siteConfig.hours.general}</p>
-                  <p className="border-t border-line pt-2">
-                    <strong>الرجال:</strong> {siteConfig.hours.men}
-                  </p>
-                  <p className="border-t border-line pt-2">
-                    <strong>النساء:</strong> {siteConfig.hours.women}
-                  </p>
+            {/* Horaires en tableau */}
+            <div className="lg:col-span-6">
+              <h2 className="mb-6 text-3xl font-bold">{hoursTitle}</h2>
+              <table className="w-full border-collapse border-y border-gold/40 text-right">
+                <tbody className="divide-y divide-gold/40">
+                  {siteConfig.hours.table.map((row) => (
+                    <tr key={row.audience}>
+                      <th
+                        scope="row"
+                        className="py-4 pe-4 align-top font-display text-lg font-bold text-teal"
+                      >
+                        {row.audience}
+                      </th>
+                      <td className="py-4 text-base text-ink/90">{row.detail}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+
+              {/* Réseaux sociaux */}
+              <div className="mt-8">
+                <h3 className="mb-3 text-xl font-bold text-teal">{socialTitle}</h3>
+                <div className="flex flex-wrap gap-3">
+                  {socialLinks.map((social) => (
+                    <ButtonLink
+                      key={social.name}
+                      href={social.href}
+                      variant="outline"
+                      className="px-4 py-2 text-sm"
+                      external
+                    >
+                      {social.name}
+                    </ButtonLink>
+                  ))}
                 </div>
               </div>
-
-              <div className="pt-4 border-t border-line flex flex-col gap-3">
-                <ButtonLink href="/booking" variant="primary" className="w-full text-center">
-                  احجز موعدك الآن
-                </ButtonLink>
-                <ButtonLink
-                  href={siteConfig.location.mapsUrl}
-                  variant="outline"
-                  className="w-full text-center"
-                  external
-                >
-                  الاتجاهات على Google Maps
-                </ButtonLink>
-              </div>
             </div>
+          </div>
+        </Container>
+      </Section>
+
+      {/* « كيف تصل » + Carte Google Maps */}
+      <Section className="border-b border-line bg-paper-2/50">
+        <Container>
+          <div className="grid items-start gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <h2 className="mb-6 text-3xl font-bold">{directions.title}</h2>
+              <dl className="divide-y divide-gold/40 border-y border-gold/40">
+                {directions.rows.map((row) => (
+                  <div key={row.label} className="py-4">
+                    <dt className="font-display text-base font-bold text-teal">{row.label}</dt>
+                    <dd className="mt-1 text-base text-ink/90">
+                      <Text>{row.value}</Text>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="lg:col-span-7">
+              <h2 className="mb-6 text-3xl font-bold">{map.title}</h2>
+              <MapEmbed showLabel={map.showMap} openMapsLabel={map.openMaps} />
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      {/* CTA réserver */}
+      <Section className="bg-paper">
+        <Container className="max-w-3xl text-center">
+          <h2 className="text-3xl font-bold text-teal">{cta.title}</h2>
+          <p className="mt-3 text-lg text-ink/80">{cta.subtitle}</p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <ButtonLink href="/booking" variant="primary">
+              {cta.bookCta}
+            </ButtonLink>
+            <ButtonLink href={whatsappLink()} variant="whatsapp" external>
+              <WhatsAppIcon className="size-5" />
+              {cta.whatsappCta}
+            </ButtonLink>
           </div>
         </Container>
       </Section>
