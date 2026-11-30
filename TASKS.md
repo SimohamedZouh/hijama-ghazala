@@ -75,16 +75,16 @@
 
 ## Étape 6 — Page Hijama
 - Skills : `construire-section` — Docs : `04` § Hijama, `03` §2
-- [ ] Hero + 3 puces, déroulé en 4 étapes, « ماذا ستشعر به؟ », types, tableau « بعد الحجامة »
-- [ ] Encadré contre-indications (`id="contraindications"`, bordure `#8A3B2A`, pas de rouge vif)
-- [ ] Séances recommandées, jours sunna, hygiène, « ماذا تحضر معك؟ », lien offre complète
-- [ ] `MobileStickyBar` « 100 درهم »
+- [x] Hero + 3 puces, déroulé en 4 étapes, « ماذا ستشعر به؟ », types, tableau « بعد الحجامة »
+- [x] Encadré contre-indications (`id="contraindications"`, bordure `#8A3B2A`, pas de rouge vif)
+- [x] Séances recommandées, jours sunna, hygiène, « ماذا تحضر معك؟ », lien offre complète
+- [x] `MobileStickyBar` « 100 درهم »
 
 ## Étape 7 — Massage, Roqya, Offre complète
 - Skills : `construire-section` — Docs : `04` § Massage, Roqya, Offre complète, `03` §3–5
-- [ ] Massage : liste de prix façon menu (pointillés dorés), types, huiles (placeholders)
-- [ ] Roqya : ton plus sobre, ornement géométrique discret au lieu des lignes topo, pas de photo de personnes, prix « يُحدد بعد التشخيص »
-- [ ] Offre complète : hero teal + « 150 درهم » doré, 4 étapes avec durées, « لماذا هي أوفر؟ »
+- [x] Massage : liste de prix façon menu (pointillés dorés), types, huiles (placeholders)
+- [x] Roqya : ton plus sobre, ornement géométrique discret au lieu des lignes topo, pas de photo de personnes, prix « يُحدد بعد التشخيص »
+- [x] Offre complète : hero teal + « 150 درهم » doré, 4 étapes avec durées, « لماذا هي أوفر؟ »
 
 ## Étape 8 — Page « من نحن »
 - Docs : `04` § À propos, `03` §1.ج
@@ -112,6 +112,18 @@
 
 ## Journal
 <!-- L'agent ajoute ici, après chaque étape : date, ce qui a été fait, points ouverts. -->
+- **2026-11-30 — Étape 7 terminée** :
+  - `src/content/services-pages.ts` : contenu et libellés des 3 pages (Massage, Roqya, Offre complète) alignés sur `docs/03` §3–5 et `docs/04`.
+  - `src/components/decor/GeometricOrnament.tsx` : motif géométrique islamique octogonal discret (SVG pur) réservé à la page Roqya au lieu des lignes topographiques.
+  - `/services/massage` : hero avec arche + verre cannelé, 3 puces, « المدد والأسعار » en menu à pointillés dorés (`.leader`), types / huiles / indications en placeholders visibles, « ما يميز التدليك عندنا », lien offre complète, `MobileStickyBar`.
+  - `/services/ruqya` : ton sobre et aéré, `GeometricOrnament`, aucune photo de personnes, 3 puces dont « السعر يُحدد بعد التشخيص », « مراحل العلاج » (3 étapes), « الحالات », durée 1re séance et programme en placeholders, « التزاماتنا », boutons réserver + WhatsApp.
+  - `/offers/comprehensive` : hero `teal-deep` + lignes topo crème + « 150 درهم » doré, 4 étapes avec durées, explication الفوطة النارية / تقويم العمود الفقري en placeholder, comparaison « لماذا هي أوفر؟ », lien vers `/services/hijama#contraindications`, `MobileStickyBar`.
+  - Vérifications : `npm run typecheck` (0 erreur), `npm run lint` (0 erreur), `npm run build` (0 erreur, 13 routes statiques). Points ouverts : aucun.
+- **2026-11-30 — Étape 6 terminée** :
+  - `src/content/hijama.ts` : contenu et libellés de `/services/hijama` (strictement alignés sur `docs/03` §2 et `docs/04` § Hijama, avec placeholders `[للتأكيد: ...]` visibles via `<Text>`).
+  - Sections dédiées dans `src/components/sections/hijama/` : `HijamaHeroSection` (3 puces « 100 درهم » / « 30 دقيقة » / « قدوم مباشر بدون حجز », photo outils, boutons réserver + WhatsApp), `HijamaProcessSection` (4 étapes verticales + « ماذا ستشعر به؟ » en 3 lignes à filets), `HijamaTypesSection` (types + note du praticien), `HijamaCareSection` (« قبل الجلسة », « الآثار بعد الجلسة », tableau chronologique « بعد الحجامة » en 4 lignes), `HijamaContraindicationsSection` (`id="contraindications"`, bordure `#8A3B2A` caution, 7 cas, avertissement), `HijamaPracticalSection` (séances recommandées, « ماذا تحضر معك؟ », `<SunnahDays />`, bandeau offre complète).
+  - Réutilisation de `HygieneSection` et de `MobileStickyBar` (« 100 درهم » + « احجز الآن » → `/booking?service=الحجامة`).
+  - Vérifications : `npm run typecheck` (0 erreur), `npm run lint` (0 erreur), `npm run build` (0 erreur, 13 routes statiques). Points ouverts : aucun.
 - **2026-11-30 — Étape 5 terminée** :
   - `src/lib/hijri.ts` + `src/components/home/SunnahDays.tsx` : calcul sans package externe des 3 prochains jours sunna (17, 19, 21 hégiriens) via `Intl` (`islamic-umalqura` + `ar-MA`, chiffres latins), vérifié sur la date témoin du 25/11/2026, rendu côté client via `useSyncExternalStore` compatible Cache Components.
   - `src/components/ui/MapEmbed.tsx` : carte Google Maps chargée au clic (« عرض الخريطة ») + lien externe Google Maps.
