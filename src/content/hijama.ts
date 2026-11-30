@@ -9,8 +9,8 @@ const hijamaService = services[0];
  */
 export const hijamaPageContent = {
   metadata: {
-    title: `الحجامة | ${siteConfig.name}`,
-    description: hijamaService.summary,
+    title: "الحجامة في أوريكة",
+    description: `${hijamaService.summary} — 100 درهم في أوريكة، بوميا (ضواحي مراكش).`,
   },
   hero: {
     title: "الحجامة",

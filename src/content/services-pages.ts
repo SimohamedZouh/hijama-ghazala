@@ -16,8 +16,8 @@ const ruqyaService = services[2];
 
 export const massagePageContent = {
   metadata: {
-    title: `${massageService.name} | ${siteConfig.name}`,
-    description: massageService.summary,
+    title: "التدليك العلاجي في أوريكة",
+    description: `${massageService.summary} — ابتداءً من 100 درهم في أوريكة، بوميا (ضواحي مراكش).`,
   },
   hero: {
     title: massageService.name,
@@ -59,8 +59,8 @@ export const massagePageContent = {
 
 export const ruqyaPageContent = {
   metadata: {
-    title: `${ruqyaService.name} | ${siteConfig.name}`,
-    description: ruqyaService.summary,
+    title: "الرقية الشرعية في أوريكة",
+    description: `${ruqyaService.summary} — بموعد مسبق في أوريكة، بوميا (ضواحي مراكش).`,
   },
   hero: {
     title: ruqyaService.name,
@@ -99,8 +99,8 @@ export const ruqyaPageContent = {
 
 export const comprehensivePageContent = {
   metadata: {
-    title: `${comprehensiveOffer.name} (${comprehensiveOffer.price}) | ${siteConfig.name}`,
-    description: comprehensiveOffer.summary,
+    title: `${comprehensiveOffer.name} (${comprehensiveOffer.price})`,
+    description: `${comprehensiveOffer.summary} — ${comprehensiveOffer.price} في أوريكة، بوميا (ضواحي مراكش).`,
   },
   hero: {
     badge: "عرض دائم",

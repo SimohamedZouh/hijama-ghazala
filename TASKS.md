@@ -10,6 +10,7 @@
 ---
 
 ## Étape 0 — Créer le projet Next.js
+
 - Skills : `initialiser-projet`
 - [x] Projet créé avec la **dernière** version de Next.js (`create-next-app@latest` 16.4.6), TypeScript, Tailwind v4, ESLint, App Router, `src/`, alias `@/*`, Turbopack
 - [x] Fichiers du kit conservés (`AGENTS.md`, `TASKS.md`, `docs/`, `.agents/`, `assets/`)
@@ -21,6 +22,7 @@
 - Prompt : « Exécute l'étape 0 de TASKS.md en suivant la skill initialiser-projet. »
 
 ## Étape 1 — Fondations du design « عطّار من الأطلس »
+
 - Skills : `design-atlas` — Docs : `02-direction-design.md`
 - [x] Tokens Tailwind v4 dans `globals.css` (`@theme`) : couleurs, polices, rayon 8px
 - [x] Polices Reem Kufi (titres) + Tajawal (texte) via `next/font/google`, sous-ensemble `arabic`
@@ -31,6 +33,7 @@
 - **Terminé quand** : le styleguide ressemble à la charte sur mobile 375px et desktop 1280px.
 
 ## Étape 2 — Modèle de contenu
+
 - Skills : `modele-contenu` — Docs : `01`, `03`, `06`
 - [x] `src/content/site.ts` (infos, contact, horaires, réseaux, propriétaire, principes, avis, avertissement)
 - [x] `src/content/services.ts` (3 services, détails hijama/massage/roqya, offre complète, bientôt)
@@ -40,6 +43,7 @@
 - **Terminé quand** : `tsc` passe et une recherche de `[للتأكيد` liste exactement les points de `06-points-a-confirmer.md`.
 
 ## Étape 3 — Layout global
+
 - Skills : `construire-section`, `design-atlas`
 - [x] `layout.tsx` : `lang="ar" dir="rtl"`, métadonnées de base, polices
 - [x] `Header` collant (logo à droite, menu, bouton « احجز موعدك », menu mobile sans JS lourd)
@@ -50,6 +54,7 @@
 - **Terminé quand** : navigation complète au clavier et sur mobile, sans 404.
 
 ## Étape 4 — Réservation par WhatsApp
+
 - Skills : `reservation-whatsapp` — Docs : `04` § Réservation
 - [x] Formulaire client (react-hook-form + zod) : nom, téléphone marocain, service, homme/femme, jour, créneau, note, case « اطلعت على الموانع »
 - [x] Encart du service choisi (prix + durée + « الصيام ساعتين » pour la hijama), note « معالِجة » si femme
@@ -58,6 +63,7 @@
 - **Terminé quand** : test réel sur téléphone, le message arrive lisible sur le WhatsApp du centre.
 
 ## Étape 5 — Page d'accueil
+
 - Skills : `construire-section`, `jours-sunna`, `design-atlas` — Docs : `04` § Accueil, `03` §1
 - Construire **une section à la fois**, dans cet ordre, en montrant le résultat entre chaque :
 - [x] Hero (slogan, sous-titre, 2 boutons, lignes topo denses, 4 badges de confiance)
@@ -74,6 +80,7 @@
 - **Terminé quand** : la page suit exactement l'ordre de `04` § Accueil.
 
 ## Étape 6 — Page Hijama
+
 - Skills : `construire-section` — Docs : `04` § Hijama, `03` §2
 - [x] Hero + 3 puces, déroulé en 4 étapes, « ماذا ستشعر به؟ », types, tableau « بعد الحجامة »
 - [x] Encadré contre-indications (`id="contraindications"`, bordure `#8A3B2A`, pas de rouge vif)
@@ -81,28 +88,33 @@
 - [x] `MobileStickyBar` « 100 درهم »
 
 ## Étape 7 — Massage, Roqya, Offre complète
+
 - Skills : `construire-section` — Docs : `04` § Massage, Roqya, Offre complète, `03` §3–5
 - [x] Massage : liste de prix façon menu (pointillés dorés), types, huiles (placeholders)
 - [x] Roqya : ton plus sobre, ornement géométrique discret au lieu des lignes topo, pas de photo de personnes, prix « يُحدد بعد التشخيص »
 - [x] Offre complète : hero teal + « 150 درهم » doré, 4 étapes avec durées, « لماذا هي أوفر؟ »
 
 ## Étape 8 — Page « من نحن »
+
 - Docs : `04` § À propos, `03` §1.ج
 - [x] Hero façade, « قصتنا » asymétrique, formation/certificats, chiffres dorés, thérapeute femme, principes, bande Ourika
 
 ## Étape 9 — FAQ et Contact
+
 - Docs : `04` § FAQ et Contact, `03` §6–7
 - [x] FAQ : recherche + accordéon (`<details>`) groupé en 4 thèmes, lignes dorées, carte « لم تجد جوابك؟ »
 - [x] Contact : bande Ourika, liste de contact, horaires, « كيف تصل », carte Google Maps (iframe chargée au clic)
 
 ## Étape 10 — SEO local, performances, vraies photos
+
 - Skills : `seo-local`
-- [ ] Métadonnées par page, Open Graph, `sitemap.ts`, `robots.ts`, `manifest`, favicon depuis le logo
-- [ ] JSON-LD `LocalBusiness` (adresse, téléphone, horaires, géo) + `FAQPage`
-- [ ] Photos de `assets/photos/` optimisées dans `public/images/` avec `next/image` et `alt` en arabe
-- [ ] Lighthouse mobile ≥ 90 partout
+- [x] Métadonnées par page, Open Graph, `sitemap.ts`, `robots.ts`, `manifest`, favicon depuis le logo
+- [x] JSON-LD `LocalBusiness` (adresse, téléphone, horaires, géo) + `FAQPage`
+- [ ] Photos de `assets/photos/` optimisées dans `public/images/` avec `next/image` et `alt` en arabe *(en attente des vraies photos dans `assets/photos/`)*
+- [ ] Lighthouse mobile ≥ 90 partout *(à lancer dans Chrome / après déploiement ou mise à jour Node ≥ 22.12)*
 
 ## Étape 11 — Vérification finale et mise en ligne
+
 - Skills : `verification-qualite`, `deploiement-vercel`
 - [ ] Checklist QA complète, styleguide supprimé, placeholders listés pour le propriétaire
 - [ ] Déploiement Vercel + domaine + `NEXT_PUBLIC_SITE_URL`
@@ -111,7 +123,15 @@
 ---
 
 ## Journal
+
 <!-- L'agent ajoute ici, après chaque étape : date, ce qui a été fait, points ouverts. -->
+- **2026-11-30 — Étape 10 (SEO local) terminée** :
+  - `src/lib/seo.ts` + `src/components/seo/JsonLd.tsx` : JSON-LD `HealthAndBeautyBusiness` (injecté dans `layout.tsx`, sans `geo` inventé ni `aggregateRating`) et `FAQPage` (injecté dans `/faq`, uniquement les réponses confirmées sans `[للتأكيد]`).
+  - Métadonnées enrichies dans `src/app/layout.tsx` (`metadataBase`, `title.template` « `%s | مركز أبو أويس` », `openGraph` `ar_MA`, `twitter`, `canonical`) et descriptions uniques mentionnant أوريكة / مراكش sur toutes les pages.
+  - Fichiers Next.js créés : `src/app/sitemap.ts`, `src/app/robots.ts` (bloque `/dev/`), `src/app/manifest.ts`, `src/app/icon.svg`, `src/app/opengraph-image.tsx` (1200×630 fond `#0B3F49`, lignes topo crème, police `Tajawal-Bold.ttf` embarquée dans `src/assets/fonts/`).
+  - Vérifications : `npm run typecheck` (0 erreur), `npm run lint` (0 erreur), `npm run build` (0 erreur, 18/18 pages générées).
+  - Points ouverts : (1) aucune photo réelle n'est encore présente dans `assets/photos/` — les placeholders restent en place jusqu'à réception des photos ; (2) audit Lighthouse mobile à exécuter sur Chrome / déploiement.
+
 - **2026-11-30 — Étape 9 terminée** :
   - `src/content/faq-contact.ts` : libellés centralisés pour `/faq` et `/contact`.
   - `/faq` (`src/components/faq/FaqAccordion.tsx` + `src/app/faq/page.tsx`) : barre de recherche filtrante en temps réel, accordéon `<details>` groupé sous 4 titres dorés (`عن الحجامة` / `قبل وبعد الجلسة` / `النساء` / `الحجز والأسعار`), filets dorés sans cartes, réponses rendues via `<Text>` (placeholders visibles), carte finale « لم تجد جوابك؟ » + WhatsApp.

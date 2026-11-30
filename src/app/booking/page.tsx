@@ -8,8 +8,8 @@ import { bookingContent } from "@/content/booking";
 import { siteConfig } from "@/content/site";
 
 export const metadata = {
-  title: `${bookingContent.hero.title} | ${siteConfig.name}`,
-  description: siteConfig.booking.reassurance,
+  title: bookingContent.hero.title,
+  description: `${siteConfig.booking.reassurance} — حجز موعد الحجامة والتدليك والرقية في أوريكة، بوميا (ضواحي مراكش).`,
 };
 
 export default function BookingPage() {

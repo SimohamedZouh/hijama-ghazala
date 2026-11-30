@@ -6,8 +6,8 @@ import { siteConfig } from "@/content/site";
  */
 export const aboutPageContent = {
   metadata: {
-    title: `من نحن | ${siteConfig.name}`,
-    description: `${siteConfig.shortName} — في أوريكة منذ ${siteConfig.openedYear}. ${siteConfig.intro}`,
+    title: "من نحن",
+    description: `${siteConfig.shortName} — في أوريكة، بوميا (ضواحي مراكش) منذ ${siteConfig.openedYear}. ${siteConfig.intro}`,
   },
   hero: {
     title: `${siteConfig.shortName} — في أوريكة منذ ${siteConfig.openedYear}`,

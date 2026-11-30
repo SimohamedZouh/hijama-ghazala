@@ -7,8 +7,8 @@ import { siteConfig } from "@/content/site";
 
 export const faqPageContent = {
   metadata: {
-    title: `الأسئلة الشائعة | ${siteConfig.name}`,
-    description: "أجوبة واضحة حول الحجامة، قبل وبعد الجلسة، استقبال النساء، والحجز والأسعار في مركز أبو أويس بأوريكة.",
+    title: "الأسئلة الشائعة",
+    description: "أجوبة واضحة حول الحجامة، قبل وبعد الجلسة، استقبال النساء، والحجز والأسعار في مركز أبو أويس بأوريكة، مراكش.",
   },
   hero: {
     title: "الأسئلة الشائعة",
@@ -30,8 +30,8 @@ export const faqPageContent = {
 
 export const contactPageContent = {
   metadata: {
-    title: `اتصل بنا | ${siteConfig.name}`,
-    description: `${siteConfig.name} — ${siteConfig.location.address}. الهاتف وواتساب: ${siteConfig.contact.phoneDisplay}.`,
+    title: "اتصل بنا",
+    description: `${siteConfig.name} — ${siteConfig.location.address} (ضواحي مراكش). الهاتف وواتساب: ${siteConfig.contact.phoneDisplay}.`,
   },
   hero: {
     title: "اتصل بنا",

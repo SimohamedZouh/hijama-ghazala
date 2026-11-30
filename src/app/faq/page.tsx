@@ -5,8 +5,10 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { TopoLines } from "@/components/decor/TopoLines";
 import { FaqAccordion } from "@/components/faq/FaqAccordion";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { faqPageContent } from "@/content/faq-contact";
 import { siteConfig } from "@/content/site";
+import { faqPageJsonLd } from "@/lib/seo";
 import { whatsappLink } from "@/lib/whatsapp";
 
 export const metadata = faqPageContent.metadata;
@@ -16,6 +18,7 @@ export default function FaqPage() {
 
   return (
     <main>
+      <JsonLd data={faqPageJsonLd()} />
       <Section className="overflow-hidden border-b border-line bg-paper-2 py-12 md:py-16">
         <TopoLines tone="gold" className="opacity-60" />
         <Container className="relative z-10 max-w-3xl text-center">
