@@ -60,17 +60,17 @@
 ## Étape 5 — Page d'accueil
 - Skills : `construire-section`, `jours-sunna`, `design-atlas` — Docs : `04` § Accueil, `03` §1
 - Construire **une section à la fois**, dans cet ordre, en montrant le résultat entre chaque :
-- [ ] Hero (slogan, sous-titre, 2 boutons, lignes topo denses, 4 badges de confiance)
-- [ ] « زيارتك الأولى خطوة بخطوة » (6 étapes + photo en arche avec verre cannelé)
-- [ ] Services en liste d'apothicaire (vignettes arche, pastille, prix doré) + avertissement « علاجات تكميلية »
-- [ ] Offre « الحصة الشاملة 150 درهم » + ligne d'économie
-- [ ] « نظافتك أولويتنا »
-- [ ] Propriétaire (photo, grand « 10 » doré, histoire en placeholder, 3 vignettes certificats)
-- [ ] Bande de chiffres (10 / 2020 / +30 / 3)
-- [ ] Jours sunna (3 prochaines dates hégiriennes + grégoriennes) + horaires en tableau
-- [ ] Avis : « 5.0 ★ +30 » + cartes placeholder (jamais d'avis inventés)
-- [ ] « من قلب أوريكة » (MountainRidges + bouton Google Maps)
-- [ ] FAQ (4 questions) + contact + carte
+- [x] Hero (slogan, sous-titre, 2 boutons, lignes topo denses, 4 badges de confiance)
+- [x] « زيارتك الأولى خطوة بخطوة » (6 étapes + photo en arche avec verre cannelé)
+- [x] Services en liste d'apothicaire (vignettes arche, pastille, prix doré) + avertissement « علاجات تكميلية »
+- [x] Offre « الحصة الشاملة 150 درهم » + ligne d'économie
+- [x] « نظافتك أولويتنا »
+- [x] Propriétaire (photo, grand « 10 » doré, histoire en placeholder, 3 vignettes certificats)
+- [x] Bande de chiffres (10 / 2020 / +30 / 3)
+- [x] Jours sunna (3 prochaines dates hégiriennes + grégoriennes) + horaires en tableau
+- [x] Avis : « 5.0 ★ +30 » + cartes placeholder (jamais d'avis inventés)
+- [x] « من قلب أوريكة » (MountainRidges + bouton Google Maps)
+- [x] FAQ (4 questions) + contact + carte
 - **Terminé quand** : la page suit exactement l'ordre de `04` § Accueil.
 
 ## Étape 6 — Page Hijama
@@ -112,6 +112,12 @@
 
 ## Journal
 <!-- L'agent ajoute ici, après chaque étape : date, ce qui a été fait, points ouverts. -->
+- **2026-11-30 — Étape 5 terminée** :
+  - `src/lib/hijri.ts` + `src/components/home/SunnahDays.tsx` : calcul sans package externe des 3 prochains jours sunna (17, 19, 21 hégiriens) via `Intl` (`islamic-umalqura` + `ar-MA`, chiffres latins), vérifié sur la date témoin du 25/11/2026, rendu côté client via `useSyncExternalStore` compatible Cache Components.
+  - `src/components/ui/MapEmbed.tsx` : carte Google Maps chargée au clic (« عرض الخريطة ») + lien externe Google Maps.
+  - 12 sections dédiées dans `src/components/sections/home/` assemblées dans l'ordre exact de `docs/04-maquettes-pages.md` par `src/app/page.tsx` : Hero (lignes topo dorées, photo salle à dégradé teal, 4 badges), « زيارتك الأولى خطوة بخطوة » (6 étapes + arche verre cannelé), Services en liste d'apothicaire (vignettes 92×112 arche + verre cannelé + avertissement), Offre « الحصة الشاملة 150 درهم » (bandeau teal profond + topo crème), « نظافتك أولويتنا », Propriétaire (« 10 » doré, histoire et 3 certificats en placeholders), Bande de chiffres (10 / 2020 / +30 / 3), Jours sunna + tableau horaires, Avis (« 5.0 ★ +30 » + carrousel scroll-snap de placeholders), « من قلب أوريكة » (`MountainRidges`), FAQ (4 questions `<details>`), Contact + carte.
+  - Nettoyage dans `src/content/services.ts` des deux formulations proches de phrases interdites (`الأدعية المأثورة` et `لراحة العضلات`).
+  - Vérifications : `npm run typecheck` (0 erreur), `npm run lint` (0 erreur), `npm run build` (0 erreur, 13 routes statiques). Points ouverts : contrôle visuel navigateur bloqué par Node 22.11 (< 22.12 requis par `chrome-devtools-mcp`).
 - **2026-11-29 — Étape 4 terminée (code)** :
   - `src/content/booking.ts` : tous les textes du formulaire, options des 4 services (nom, prix, durée, rappel jeûne), alias pour `?service=` (id anglais ou nom arabe).
   - `src/lib/whatsapp.ts` : `whatsappLink`, `bookingMessage` (format de la skill), `timeSlots` (09:00 → 18:30, pas de 30 min depuis `site.booking`), `formatDateAr` (ex. « الجمعة، 27 نونبر 2026 »).

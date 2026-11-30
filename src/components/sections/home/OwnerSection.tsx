@@ -1,0 +1,63 @@
+import React from "react";
+import { Container } from "@/components/ui/Container";
+import { Section } from "@/components/ui/Section";
+import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Text } from "@/components/ui/Text";
+import { siteConfig } from "@/content/site";
+import { homeContent } from "@/content/home";
+
+export function OwnerSection() {
+  const { owner } = homeContent;
+
+  return (
+    <Section className="border-b border-line bg-paper-2/50">
+      <Container>
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Photo demi-largeur */}
+          <div className="lg:col-span-5">
+            <PhotoPlaceholder label={owner.photo} aspect="portrait" />
+          </div>
+
+          {/* Texte + chiffres + certificats */}
+          <div className="lg:col-span-7">
+            <p className="text-sm font-medium text-ink/70">{siteConfig.owner.title}</p>
+            <h2 className="mt-1 text-3xl font-bold md:text-4xl">{siteConfig.owner.name}</h2>
+
+            <div className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-y border-gold/40 py-4">
+              <div className="flex items-baseline gap-2">
+                <span className="font-display text-5xl font-bold text-gold md:text-6xl">
+                  {siteConfig.owner.experienceYears}
+                </span>
+                <span className="font-display text-xl text-teal">{owner.yearsLabel}</span>
+              </div>
+              <span className="text-base text-ink/80">{owner.sinceLine}</span>
+            </div>
+
+            <blockquote className="mt-6 border-s-2 border-gold ps-4 text-ink/90">
+              « <Text>{siteConfig.owner.story}</Text> »
+            </blockquote>
+
+            {/* 3 vignettes certificats (placeholders) */}
+            <div className="mt-6 grid grid-cols-3 gap-3">
+              {owner.certificates.map((cert) => (
+                <PhotoPlaceholder
+                  key={cert}
+                  label={cert}
+                  aspect="landscape"
+                  className="p-2"
+                />
+              ))}
+            </div>
+
+            <div className="mt-8">
+              <ButtonLink href="/about" variant="outline">
+                {owner.link}
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </Section>
+  );
+}
