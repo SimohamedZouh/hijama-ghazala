@@ -12,7 +12,7 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="تواصل معنا مباشرة عبر واتساب"
-      className="fixed bottom-6 left-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-wa text-ink transition-transform hover:scale-105 active:scale-95 border-2 border-paper cursor-pointer"
+      className="fixed bottom-24 left-4 md:bottom-6 md:left-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-wa text-ink transition-transform hover:scale-105 active:scale-95 border-2 border-paper cursor-pointer touch-manipulation"
     >
       <WhatsAppIcon size={30} />
     </a>

@@ -57,8 +57,8 @@ export function Header() {
           {/* Bouton Menu Mobile */}
           <button
             type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 rounded-[8px] border border-line text-teal hover:bg-paper-2 transition-colors cursor-pointer"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="lg:hidden flex h-11 w-11 items-center justify-center rounded-[8px] border border-line text-teal hover:bg-paper-2 transition-colors cursor-pointer touch-manipulation"
             aria-label={mobileOpen ? "إغلاق القائمة" : "فتح القائمة"}
             aria-expanded={mobileOpen}
           >

@@ -24,7 +24,7 @@ export function MobileStickyBar({
   return (
     <div
       className={cn(
-        "fixed bottom-0 inset-x-0 z-40 flex items-center justify-between border-t border-line bg-paper/95 px-5 py-3.5 backdrop-blur-md md:hidden",
+        "fixed bottom-0 inset-x-0 z-50 flex items-center justify-between border-t border-line bg-paper px-5 py-3.5 md:hidden",
         className
       )}
     >

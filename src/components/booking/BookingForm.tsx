@@ -98,9 +98,12 @@ export function BookingForm({ defaultService }: BookingFormProps) {
         note: data.note || undefined,
       })
     );
-    window.open(link, "_blank", "noopener,noreferrer");
     setSent({ data, link });
     window.scrollTo({ top: 0, behavior: "smooth" });
+    const popup = window.open(link, "_blank", "noopener,noreferrer");
+    if (!popup) {
+      window.location.assign(link);
+    }
   };
 
   if (sent) return <BookingSuccess data={sent.data} link={sent.link} />;
