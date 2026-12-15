@@ -1,9 +1,9 @@
 import React from "react";
+import Image from "next/image";
 import { ShieldCheck, Sparkles, Star, Users } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { TopoLines } from "@/components/decor/TopoLines";
 import { homeContent } from "@/content/home";
@@ -42,15 +42,18 @@ export function HeroSection() {
 
           {/* Photo de salle avec dégradé teal granuleux (gauche en RTL) */}
           <div className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-[8px] border border-line">
-              <PhotoPlaceholder
-                label={hero.photo}
-                aspect="portrait"
-                className="border-0 bg-paper-2"
+            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[8px] border border-line bg-paper-2">
+              <Image
+                src="/images/salles/room-1.jpg"
+                alt="غرفة العلاج في مركز أبو أويس للحجامة والطب البديل بأوريكة"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-teal-deep/80 via-teal/25 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-teal-deep/75 via-teal/20 to-transparent"
               />
             </div>
           </div>

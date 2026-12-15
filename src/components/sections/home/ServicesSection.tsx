@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -35,10 +36,20 @@ export function ServicesSection() {
               >
                 <div className="flex items-start gap-5">
                   {/* Vignette arche 92×112 avec verre cannelé */}
-                  <div className="arch fluted relative flex h-[112px] w-[92px] shrink-0 items-center justify-center border border-line bg-paper-2 p-2 text-center">
-                    <span className="tbc text-[10px] leading-snug">
-                      {servicePhotoLabels[service.slug] ?? "[صورة حقيقية]"}
-                    </span>
+                  <div className="arch fluted relative flex h-[112px] w-[92px] shrink-0 items-center justify-center overflow-hidden border border-line bg-paper-2 p-2 text-center">
+                    {service.slug === "massage" || service.slug === "ruqya" ? (
+                      <Image
+                        src="/images/salles/room-1.jpg"
+                        alt={`غرفة ${service.name} في مركز أبو أويس`}
+                        fill
+                        sizes="92px"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <span className="tbc text-[10px] leading-snug">
+                        {servicePhotoLabels[service.slug] ?? "[صورة حقيقية]"}
+                      </span>
+                    )}
                   </div>
 
                   <div>

@@ -1,9 +1,9 @@
 import React from "react";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Pill } from "@/components/ui/Pill";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Text } from "@/components/ui/Text";
 import { TopoLines } from "@/components/decor/TopoLines";
@@ -57,8 +57,15 @@ export default function MassagePage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="arch relative overflow-hidden border border-line bg-paper-2">
-                <PhotoPlaceholder label={hero.photo} aspect="arch" className="border-0" />
+              <div className="arch relative aspect-[3/4] w-full overflow-hidden border border-line bg-paper-2">
+                <Image
+                  src="/images/salles/room-1.jpg"
+                  alt="غرفة التدليك العلاجي في مركز أبو أويس بأوريكة"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
                 <div
                   aria-hidden="true"
                   className="fluted pointer-events-none absolute inset-y-0 start-0 w-1/2"

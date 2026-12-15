@@ -25,12 +25,13 @@ export const siteConfig = {
   },
 
   contact: {
-    phoneDisplay: "0677306373",
-    phoneIntl: "+212677306373",
-    whatsappNumber: "212677306373",
-    whatsappUrl: "https://wa.me/212677306373",
+    phoneDisplay: "0659507250",//"0677306373",
+    phoneIntl: "+212659507250",//"+212677306373",
+    whatsappNumber: "212659507250",//"212677306373",
+    whatsappUrl:"https://wa.me/212659507250",// "https://wa.me/212677306373",
     email: "rhazasaid@gmail.com",
   },
+
 
   social: {
     facebook: "https://www.facebook.com/share/1AcyPHuvCg/",

@@ -1,3 +1,5 @@
+import { siteConfig } from "@/content/site";
+
 /**
  * Navigation du site — مركز أبو أويس للحجامة والطب البديل
  */
@@ -18,6 +20,6 @@ export const navigation = {
   ],
   cta: {
     booking: { name: "احجز موعدك", href: "/booking" },
-    whatsapp: { name: "تواصل عبر واتساب", href: "https://wa.me/212677306373" },
+    whatsapp: { name: "تواصل عبر واتساب", href: siteConfig.contact.whatsappUrl },
   },
 } as const;

@@ -1,7 +1,7 @@
 import React from "react";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
 import { Text } from "@/components/ui/Text";
 import { homeContent } from "@/content/home";
 
@@ -36,11 +36,13 @@ export function FirstVisitSection() {
 
           {/* Grande photo en arche avec verre cannelé sur la moitié (colonne gauche, desktop) */}
           <div className="lg:sticky lg:top-28 lg:col-span-5">
-            <div className="arch relative overflow-hidden border border-line bg-paper-2">
-              <PhotoPlaceholder
-                label={firstVisit.photo}
-                aspect="arch"
-                className="border-0"
+            <div className="arch relative aspect-[3/4] w-full overflow-hidden border border-line bg-paper-2">
+              <Image
+                src="/images/salles/room-1.jpg"
+                alt="غرفة العلاج المجهزة في مركز أبو أويس بأوريكة"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
               />
               {/* Verre cannelé sur la moitié gauche */}
               <div

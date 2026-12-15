@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Pill } from "@/components/ui/Pill";
@@ -130,11 +131,13 @@ export default function AboutPage() {
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
-              <div className="arch relative overflow-hidden border border-line bg-paper-2">
-                <PhotoPlaceholder
-                  label={femaleTherapist.photo}
-                  aspect="arch"
-                  className="border-0"
+              <div className="arch relative aspect-[3/4] w-full overflow-hidden border border-line bg-paper-2">
+                <Image
+                  src="/images/salles/room-1.jpg"
+                  alt="غرفة العلاج في مركز أبو أويس لاستقبال النساء بالموعد"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
                 />
                 <div
                   aria-hidden="true"
