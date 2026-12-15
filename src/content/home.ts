@@ -79,14 +79,9 @@ export const homeContent = {
   },
 
   owner: {
-    photo: "[صورة أبو أويس]",
+    photo: "/images/therapeute/abou-ouaiss.jpg",
     yearsLabel: "سنوات خبرة",
     sinceLine: "في أوريكة منذ 2020",
-    certificates: [
-      "[للتأكيد: صورة شهادة 1]",
-      "[للتأكيد: صورة شهادة 2]",
-      "[للتأكيد: صورة شهادة 3]",
-    ],
     link: "تعرّف علينا",
   },
 

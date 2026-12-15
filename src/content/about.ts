@@ -24,11 +24,6 @@ export const aboutPageContent = {
   formation: {
     title: "التكوين والشهادات",
     summary: siteConfig.owner.formation,
-    cards: [
-      "[للتأكيد: صورة شهادة 1]",
-      "[للتأكيد: صورة شهادة 2]",
-      "[للتأكيد: صورة شهادة 3]",
-    ] as const,
   },
   stats: [
     { number: String(siteConfig.openedYear), label: "سنة الافتتاح" },
