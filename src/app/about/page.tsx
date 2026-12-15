@@ -10,6 +10,21 @@ import { TopoLines } from "@/components/decor/TopoLines";
 import { OurikaSection } from "@/components/sections/home/OurikaSection";
 import { aboutPageContent } from "@/content/about";
 
+const certificateImages = [
+  {
+    src: "/images/certificats/cert-3.jpg",
+    alt: "شهادة التكوين في الكايروبراكتيك — مراكش",
+  },
+  {
+    src: "/images/certificats/cert-4.jpg",
+    alt: "دبلوم تقني في الحجامة — أكاديمية ماهر",
+  },
+  {
+    src: "/images/certificats/cert-2.jpg",
+    alt: "شهادة الكفاءة المهنية في الحجامة (Cupping Thérapie)",
+  },
+] as const;
+
 export const metadata = aboutPageContent.metadata;
 
 export default function AboutPage() {
@@ -84,12 +99,18 @@ export default function AboutPage() {
           </p>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-3">
-            {formation.cards.map((card) => (
+            {certificateImages.map((cert) => (
               <div
-                key={card}
-                className="rounded-[8px] border border-line bg-paper p-4"
+                key={cert.src}
+                className="relative aspect-[4/3] overflow-hidden rounded-[8px] border border-line bg-paper p-2"
               >
-                <PhotoPlaceholder label={card} aspect="landscape" className="border-0" />
+                <Image
+                  src={cert.src}
+                  alt={cert.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 32vw"
+                  className="object-contain p-2"
+                />
               </div>
             ))}
           </div>

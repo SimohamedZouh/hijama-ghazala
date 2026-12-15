@@ -1,9 +1,9 @@
 import React from "react";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Pill } from "@/components/ui/Pill";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { TopoLines } from "@/components/decor/TopoLines";
 import { hijamaPageContent } from "@/content/hijama";
@@ -47,7 +47,16 @@ export function HijamaHeroSection() {
           </div>
 
           <div className="lg:col-span-5">
-            <PhotoPlaceholder label={hero.photo} aspect="landscape" />
+            <div className="relative aspect-square w-full overflow-hidden rounded-[8px] border border-line bg-paper-2">
+              <Image
+                src="/images/outils/tool-7.jpg"
+                alt="كؤوس الحجامة في مركز أبو أويس للحجامة والطب البديل"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       </Container>

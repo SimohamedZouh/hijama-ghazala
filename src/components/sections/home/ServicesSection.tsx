@@ -10,10 +10,19 @@ import { services } from "@/content/services";
 import { homeContent } from "@/content/home";
 import { siteConfig } from "@/content/site";
 
-const servicePhotoLabels: Record<string, string> = {
-  hijama: "[صورة حقيقية: الأدوات المغلّفة]",
-  massage: "[صورة حقيقية: غرفة العلاج]",
-  ruqya: "[صورة حقيقية: غرفة العلاج]",
+const servicePhotos: Record<string, { src: string; alt: string }> = {
+  hijama: {
+    src: "/images/outils/tool-7.jpg",
+    alt: "كؤوس الحجامة في مركز أبو أويس",
+  },
+  massage: {
+    src: "/images/salles/room-1.jpg",
+    alt: "غرفة التدليك العلاجي في مركز أبو أويس",
+  },
+  ruqya: {
+    src: "/images/salles/room-1.jpg",
+    alt: "غرفة الرقية الشرعية في مركز أبو أويس",
+  },
 };
 
 export function ServicesSection() {
@@ -36,20 +45,14 @@ export function ServicesSection() {
               >
                 <div className="flex items-start gap-5">
                   {/* Vignette arche 92×112 avec verre cannelé */}
-                  <div className="arch fluted relative flex h-[112px] w-[92px] shrink-0 items-center justify-center overflow-hidden border border-line bg-paper-2 p-2 text-center">
-                    {service.slug === "massage" || service.slug === "ruqya" ? (
-                      <Image
-                        src="/images/salles/room-1.jpg"
-                        alt={`غرفة ${service.name} في مركز أبو أويس`}
-                        fill
-                        sizes="92px"
-                        className="object-cover"
-                      />
-                    ) : (
-                      <span className="tbc text-[10px] leading-snug">
-                        {servicePhotoLabels[service.slug] ?? "[صورة حقيقية]"}
-                      </span>
-                    )}
+                  <div className="arch fluted relative flex h-[112px] w-[92px] shrink-0 items-center justify-center overflow-hidden border border-line bg-paper-2">
+                    <Image
+                      src={servicePhotos[service.slug]?.src ?? "/images/salles/room-1.jpg"}
+                      alt={servicePhotos[service.slug]?.alt ?? service.name}
+                      fill
+                      sizes="92px"
+                      className="object-cover"
+                    />
                   </div>
 
                   <div>

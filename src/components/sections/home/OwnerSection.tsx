@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
@@ -6,6 +7,21 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Text } from "@/components/ui/Text";
 import { siteConfig } from "@/content/site";
 import { homeContent } from "@/content/home";
+
+const certificateImages = [
+  {
+    src: "/images/certificats/cert-3.jpg",
+    alt: "شهادة التكوين في الكايروبراكتيك — مراكش",
+  },
+  {
+    src: "/images/certificats/cert-4.jpg",
+    alt: "دبلوم تقني في الحجامة — أكاديمية ماهر",
+  },
+  {
+    src: "/images/certificats/cert-2.jpg",
+    alt: "شهادة الكفاءة المهنية في الحجامة (Cupping Thérapie)",
+  },
+] as const;
 
 export function OwnerSection() {
   const { owner } = homeContent;
@@ -38,15 +54,21 @@ export function OwnerSection() {
               « <Text>{siteConfig.owner.story}</Text> »
             </blockquote>
 
-            {/* 3 vignettes certificats (placeholders) */}
+            {/* 3 vignettes certificats */}
             <div className="mt-6 grid grid-cols-3 gap-3">
-              {owner.certificates.map((cert) => (
-                <PhotoPlaceholder
-                  key={cert}
-                  label={cert}
-                  aspect="landscape"
-                  className="p-2"
-                />
+              {certificateImages.map((cert) => (
+                <div
+                  key={cert.src}
+                  className="relative aspect-[4/3] overflow-hidden rounded-[8px] border border-line bg-paper p-1"
+                >
+                  <Image
+                    src={cert.src}
+                    alt={cert.alt}
+                    fill
+                    sizes="(max-width: 1024px) 30vw, 18vw"
+                    className="object-contain p-1"
+                  />
+                </div>
               ))}
             </div>
 
