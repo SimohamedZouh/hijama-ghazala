@@ -2,7 +2,6 @@ import React from "react";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Text } from "@/components/ui/Text";
 import { siteConfig } from "@/content/site";
@@ -32,7 +31,15 @@ export function OwnerSection() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Photo demi-largeur */}
           <div className="lg:col-span-5">
-            <PhotoPlaceholder label={owner.photo} aspect="portrait" />
+            <div className="relative aspect-square w-full overflow-hidden rounded-[8px] border border-line bg-paper-2">
+              <Image
+                src="/images/therapeute/abou-ouaiss.jpg"
+                alt="أبو أويس — معالج بالحجامة والطب البديل في أوريكة"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover object-top"
+              />
+            </div>
           </div>
 
           {/* Texte + chiffres + certificats */}

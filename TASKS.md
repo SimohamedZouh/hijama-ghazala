@@ -110,7 +110,7 @@
 - Skills : `seo-local`
 - [x] Métadonnées par page, Open Graph, `sitemap.ts`, `robots.ts`, `manifest`, favicon depuis le logo
 - [x] JSON-LD `LocalBusiness` (adresse, téléphone, horaires, géo) + `FAQPage`
-- [ ] Photos de `assets/photos/` optimisées dans `public/images/` avec `next/image` et `alt` en arabe *(en attente des vraies photos dans `assets/photos/`)*
+- [x] Photos de `assets/photos/` optimisées dans `public/images/` avec `next/image` et `alt` en arabe
 - [ ] Lighthouse mobile ≥ 90 partout *(à lancer dans Chrome / après déploiement ou mise à jour Node ≥ 22.12)*
 
 ## Étape 11 — Vérification finale et mise en ligne

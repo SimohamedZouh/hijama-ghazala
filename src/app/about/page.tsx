@@ -4,7 +4,6 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Pill } from "@/components/ui/Pill";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
 import { Text } from "@/components/ui/Text";
 import { TopoLines } from "@/components/decor/TopoLines";
 import { OurikaSection } from "@/components/sections/home/OurikaSection";
@@ -47,15 +46,18 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-[8px] border border-paper/20">
-                <PhotoPlaceholder
-                  label={hero.photo}
-                  aspect="landscape"
-                  className="border-0 bg-paper-2"
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[8px] border border-paper/20 bg-paper-2">
+                <Image
+                  src="/images/facade/facade-1.jpg"
+                  alt="واجهة مركز أبو أويس للحجامة والطب البديل في بوميا، أوريكة"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover object-center"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-teal-deep/75 via-teal/20 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-teal-deep/60 via-transparent to-transparent"
                 />
               </div>
             </div>
@@ -79,11 +81,15 @@ export default function AboutPage() {
 
             <div className="lg:col-span-5 lg:-mt-24">
               <div className="relative z-20 rounded-[8px] border border-gold/50 bg-paper p-2">
-                <PhotoPlaceholder
-                  label={story.photo}
-                  aspect="portrait"
-                  className="border-0"
-                />
+                <div className="relative aspect-square w-full overflow-hidden rounded-[6px] bg-paper-2">
+                  <Image
+                    src="/images/therapeute/abou-ouaiss.jpg"
+                    alt="أبو أويس — صاحب مركز أبو أويس للحجامة والطب البديل بأوريكة"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover object-top"
+                  />
+                </div>
               </div>
             </div>
           </div>
