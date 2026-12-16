@@ -6,6 +6,8 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Text } from "@/components/ui/Text";
 import { GeometricOrnament } from "@/components/decor/GeometricOrnament";
+import { RuqyaArchIllustration } from "@/components/decor/RuqyaArchIllustration";
+import { MobileStickyBar } from "@/components/layout/MobileStickyBar";
 import { ruqyaPageContent } from "@/content/services-pages";
 import { siteConfig } from "@/content/site";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -16,36 +18,50 @@ export default function RuqyaPage() {
   const { hero, steps, cases, practical, commitments, ctaBlock } = ruqyaPageContent;
 
   return (
-    <main>
+    <main className="pb-20 md:pb-0">
       {/* Hero sobre, plus d'espace, ornement géométrique discret, aucune photo de personnes */}
-      <Section className="overflow-hidden border-b border-line bg-paper py-16 md:py-24">
+      <Section className="overflow-hidden border-b border-line bg-paper py-14 md:py-22">
         <GeometricOrnament />
-        <Container className="relative z-10 max-w-3xl text-center">
-          <h1 className="text-4xl font-bold text-teal md:text-5xl">{hero.title}</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-ink/85 md:text-xl">
-            {hero.summary}
-          </p>
+        <Container className="relative z-10">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <h1 className="text-4xl font-bold text-teal md:text-5xl">{hero.title}</h1>
+              <p className="mt-5 max-w-2xl text-lg text-ink/85 md:text-xl">
+                {hero.summary}
+              </p>
 
-          <div className="mt-7 flex flex-wrap justify-center gap-2.5">
-            {hero.pills.map((pill) => (
-              <Pill key={pill} variant="teal" className="px-4 py-1.5 text-sm">
-                {pill}
-              </Pill>
-            ))}
-          </div>
+              <div className="mt-7 flex flex-wrap gap-2.5">
+                {hero.pills.map((pill) => (
+                  <Pill key={pill} variant="teal" className="px-4 py-1.5 text-sm">
+                    {pill}
+                  </Pill>
+                ))}
+              </div>
 
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <ButtonLink href={hero.bookingHref} variant="primary">
-              {hero.bookCta}
-            </ButtonLink>
-            <ButtonLink
-              href={whatsappLink(hero.whatsappMessage)}
-              variant="whatsapp"
-              external
-            >
-              <WhatsAppIcon className="size-5" />
-              {hero.whatsappCta}
-            </ButtonLink>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <ButtonLink href={hero.bookingHref} variant="primary">
+                  {hero.bookCta}
+                </ButtonLink>
+                <ButtonLink
+                  href={whatsappLink(hero.whatsappMessage)}
+                  variant="whatsapp"
+                  external
+                >
+                  <WhatsAppIcon className="size-5" />
+                  {hero.whatsappCta}
+                </ButtonLink>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="arch relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden border border-line bg-paper-2">
+                <RuqyaArchIllustration className="h-full w-full" />
+                <div
+                  aria-hidden="true"
+                  className="fluted pointer-events-none absolute inset-y-0 start-0 w-1/2"
+                />
+              </div>
+            </div>
           </div>
         </Container>
       </Section>
@@ -143,6 +159,12 @@ export default function RuqyaPage() {
           <p className="mt-8 text-center text-sm text-ink/75">{siteConfig.disclaimer}</p>
         </Container>
       </Section>
+
+      <MobileStickyBar
+        price={hero.stickyPrice}
+        bookingUrl={hero.bookingHref}
+        buttonText={hero.bookCta}
+      />
     </main>
   );
 }

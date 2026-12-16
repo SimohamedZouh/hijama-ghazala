@@ -68,6 +68,7 @@ export const ruqyaPageContent = {
     pills: [ruqyaDetails.bookingMode, "المدة حسب الحالة", "السعر يُحدد بعد التشخيص"] as const,
     bookCta: "احجز موعدك",
     whatsappCta: "استفسر عبر واتساب",
+    stickyPrice: "يُحدد بعد التشخيص",
     bookingHref: `/booking?service=${encodeURIComponent(ruqyaService.name)}`,
     whatsappMessage: "السلام عليكم، أريد الاستفسار عن الرقية الشرعية",
   },

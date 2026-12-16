@@ -6,6 +6,7 @@ import { Section } from "@/components/ui/Section";
 import { Pill } from "@/components/ui/Pill";
 import { Text } from "@/components/ui/Text";
 import { TopoLines } from "@/components/decor/TopoLines";
+import { RuqyaArchIllustration } from "@/components/decor/RuqyaArchIllustration";
 import { services } from "@/content/services";
 import { homeContent } from "@/content/home";
 import { siteConfig } from "@/content/site";
@@ -46,13 +47,17 @@ export function ServicesSection() {
                 <div className="flex items-start gap-5">
                   {/* Vignette arche 92×112 avec verre cannelé */}
                   <div className="arch fluted relative flex h-[112px] w-[92px] shrink-0 items-center justify-center overflow-hidden border border-line bg-paper-2">
-                    <Image
-                      src={servicePhotos[service.slug]?.src ?? "/images/salles/room-1.jpg"}
-                      alt={servicePhotos[service.slug]?.alt ?? service.name}
-                      fill
-                      sizes="92px"
-                      className="object-cover"
-                    />
+                    {service.slug === "ruqya" ? (
+                      <RuqyaArchIllustration compact className="h-full w-full" />
+                    ) : (
+                      <Image
+                        src={servicePhotos[service.slug]?.src ?? "/images/salles/room-1.jpg"}
+                        alt={servicePhotos[service.slug]?.alt ?? service.name}
+                        fill
+                        sizes="92px"
+                        className="object-cover"
+                      />
+                    )}
                   </div>
 
                   <div>
