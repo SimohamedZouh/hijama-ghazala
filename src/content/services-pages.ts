@@ -22,7 +22,7 @@ export const massagePageContent = {
   hero: {
     title: massageService.name,
     summary: massageService.summary,
-    photo: "[صورة حقيقية: غرفة العلاج]",
+    photo: "/images/salles/room-1.jpg",
     pills: [massageDetails.priceStarting, "بموعد مسبق", "معالِجة للنساء"] as const,
     bookCta: "احجز موعدك",
     whatsappCta: "تواصل عبر واتساب",

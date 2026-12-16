@@ -51,9 +51,6 @@ export const contactPageContent = {
     rows: [
       { label: "من مراكش", value: siteConfig.location.fromMarrakech },
       { label: "علامة مميزة", value: siteConfig.location.landmark },
-      { label: "موقف السيارات", value: siteConfig.location.parking },
-      { label: "طرق الدفع", value: siteConfig.location.paymentMethods },
-      { label: "اللغات", value: siteConfig.location.languages },
     ],
   },
   map: {

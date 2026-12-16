@@ -12,14 +12,14 @@ export const aboutPageContent = {
   hero: {
     title: `${siteConfig.shortName} — في أوريكة منذ ${siteConfig.openedYear}`,
     subtitle: siteConfig.intro,
-    photo: "[صورة حقيقية: الواجهة]",
+    photo: "/images/facade/facade-1.jpg",
   },
   story: {
     title: "قصتنا",
     bio: "أبو أويس، معالج بالحجامة والطب البديل منذ 10 سنوات، وصاحب المركز في أوريكة منذ مارس 2020.",
     distinction: siteConfig.distinction,
     quote: siteConfig.owner.story,
-    photo: "[صورة أبو أويس]",
+    photo: "/images/therapeute/abou-ouaiss.jpg",
   },
   formation: {
     title: "التكوين والشهادات",
@@ -28,18 +28,14 @@ export const aboutPageContent = {
   stats: [
     { number: String(siteConfig.openedYear), label: "سنة الافتتاح" },
     { number: String(siteConfig.owner.experienceYears), label: "سنوات خبرة" },
-    { number: "[للتأكيد: عدد الجلسات]", label: "جلسة منذ الافتتاح", isPlaceholder: true },
+    { number: String(siteConfig.booking.maxSimultaneous), label: "زبناء كحد أقصى" },
     { number: siteConfig.reviews.googleCount, label: "تقييم 5★ على Google" },
   ] as const,
   femaleTherapist: {
     title: "المعالِجة",
     badge: "استقبال النساء بالموعد",
-    nameLabel: "الاسم",
-    name: siteConfig.femaleTherapist.name,
-    experienceLabel: "الخبرة",
-    experience: siteConfig.femaleTherapist.experience,
     note: siteConfig.femaleTherapist.note,
-    photo: "[صورة حقيقية: غرفة العلاج]",
+    photo: "/images/salles/room-1.jpg",
     cta: "احجز موعدك",
   },
   principles: {

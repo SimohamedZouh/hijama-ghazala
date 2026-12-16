@@ -19,9 +19,6 @@ export const siteConfig = {
     landmark: "جنب كاش بلوس في مفترق الطرق بوميا",
     mapsUrl: "https://maps.app.goo.gl/WeinkwD6Nzmowr3c6",
     fromMarrakech: "حوالي 25 إلى 30 دقيقة من مراكش عبر طريق أوريكة",
-    parking: "[للتأكيد: تفاصيل موقف السيارات]",
-    paymentMethods: "[للتأكيد: طرق الدفع المقبولة]",
-    languages: "الدارجة المغربية، العربية، الأمازيغية، والفرنسية",
   },
 
   contact: {
@@ -57,7 +54,6 @@ export const siteConfig = {
     slotEnd: "19:00",
     slotMinutes: 30,
     maxSimultaneous: 3,
-    intervalClarification: "[للتأكيد: توضيح المدة بين موعدين 3 أشهر]",
     whatsappGreeting: "السلام عليكم، أريد حجز لخدمة",
     reassurance: "سنتواصل معك على واتساب لتأكيد الموعد — لا دفع مسبق.",
   },
@@ -70,13 +66,10 @@ export const siteConfig = {
       "نعمل الحجامة والعلاجات الأخرى وفق مراجع علمية، واستناداً للدراسات والأبحاث القديمة والحديثة في الميدان.",
     formation:
       "حاصل على شهادة الكفاءة المهنية في الحجامة (EISTA، 2018)، ودبلوم تقني في الحجامة (أكاديمية ماهر، 2024–2025)، وشهادة التكوين في الكايروبراكتيك (الأكاديمية الحرة ميكا-فور، مراكش، نونبر 2025).",
-    sessionsCount: "[للتأكيد: عدد الجلسات التقريبي منذ الافتتاح]",
   },
 
   femaleTherapist: {
     available: true,
-    name: "[للتأكيد: اسم المعالِجة]",
-    experience: "[للتأكيد: خبرة المعالِجة]",
     note: "توجد معالِجة خاصة بالنساء، واستقبال النساء بالمواعيد المسبقة احتراماً للخصوصية التامة.",
   },
 
@@ -91,8 +84,7 @@ export const siteConfig = {
     googleRating: 5.0,
     googleCount: "+30",
     url: "https://maps.app.goo.gl/WeinkwD6Nzmowr3c6",
-    items: [], // لا تُعرض إلا تقييمات حقيقية من Google بإذن أصحابها — لا اختراع
-    realReviewsStatus: "[للتأكيد: نسخ 4 إلى 6 تقييمات حقيقية من Google مع أسماء أصحابها]",
+    items: [] as readonly { author: string; text: string }[], // لا تُعرض إلا تقييمات حقيقية من Google بإذن أصحابها — لا اختراع
   },
 
   disclaimer:

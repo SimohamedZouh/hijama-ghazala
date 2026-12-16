@@ -123,7 +123,7 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      {/* Chiffres dorés (2020 / 10 / [..] جلسة / +30) */}
+      {/* Chiffres dorés (2020 / 10 / 3 / +30) */}
       <Section className="border-b border-line bg-paper py-10 md:py-14">
         <Container>
           <dl className="grid grid-cols-2 divide-y divide-gold/30 sm:grid-cols-4 sm:divide-x sm:divide-y-0 sm:divide-x-reverse">
@@ -136,16 +136,10 @@ export default function AboutPage() {
                   {stat.label}
                 </dt>
                 <dd
-                  dir={"isPlaceholder" in stat ? undefined : "ltr"}
+                  dir="ltr"
                   className="order-1 font-display text-3xl font-bold tabular-nums text-gold md:text-5xl"
                 >
-                  {"isPlaceholder" in stat ? (
-                    <span className="text-sm font-sans font-medium">
-                      <Text>{stat.number}</Text>
-                    </span>
-                  ) : (
-                    stat.number
-                  )}
+                  {stat.number}
                 </dd>
               </div>
             ))}
@@ -179,25 +173,6 @@ export default function AboutPage() {
               </Pill>
               <h2 className="text-3xl font-bold md:text-4xl">{femaleTherapist.title}</h2>
               <p className="mt-4 text-base text-ink/90">{femaleTherapist.note}</p>
-
-              <dl className="mt-6 divide-y divide-gold/40 border-y border-gold/40">
-                <div className="grid gap-2 py-4 sm:grid-cols-12 sm:items-baseline">
-                  <dt className="font-display text-lg font-bold text-teal sm:col-span-4">
-                    {femaleTherapist.nameLabel}
-                  </dt>
-                  <dd className="text-base text-ink/90 sm:col-span-8">
-                    <Text>{femaleTherapist.name}</Text>
-                  </dd>
-                </div>
-                <div className="grid gap-2 py-4 sm:grid-cols-12 sm:items-baseline">
-                  <dt className="font-display text-lg font-bold text-teal sm:col-span-4">
-                    {femaleTherapist.experienceLabel}
-                  </dt>
-                  <dd className="text-base text-ink/90 sm:col-span-8">
-                    <Text>{femaleTherapist.experience}</Text>
-                  </dd>
-                </div>
-              </dl>
 
               <div className="mt-7">
                 <ButtonLink href="/booking" variant="primary">

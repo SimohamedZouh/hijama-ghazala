@@ -10,7 +10,7 @@ export const homeContent = {
     subtitle: "علاجات طبيعية تجمع بين الأصالة والمعاصرة — أوريكة، بوميا",
     primaryCta: "احجز موعدك",
     whatsappCta: "تواصل عبر واتساب",
-    photo: "[صورة حقيقية: غرفة العلاج]",
+    photo: "/images/salles/room-1.jpg",
     badges: [
       { text: "10 سنوات خبرة" },
       { text: "أدوات تُستعمل مرة واحدة" },
@@ -21,7 +21,7 @@ export const homeContent = {
 
   firstVisit: {
     title: "زيارتك الأولى خطوة بخطوة",
-    photo: "[صورة حقيقية: غرفة العلاج]",
+    photo: "/images/salles/room-1.jpg",
     steps: [
       {
         num: "1",
@@ -69,7 +69,7 @@ export const homeContent = {
 
   hygiene: {
     title: "نظافتك أولويتنا",
-    photo: "[صورة حقيقية: الأدوات المغلّفة]",
+    photo: "/images/outils/tool-1.jpg",
     points: [
       "أدوات تُستعمل مرة واحدة وتُتلف بعد كل زبون، وتُفتح أمام الزبون.",
       "تعقيم الغرف والأسرّة بعد كل زبون.",
@@ -102,8 +102,6 @@ export const homeContent = {
   reviews: {
     rating: "5.0",
     countLine: "+30 تقييم على Google",
-    placeholderCard: "[تقييم حقيقي من Google باسم صاحبه]",
-    placeholderCount: 3,
     cta: "شاهد كل التقييمات على Google",
   },
 
@@ -127,10 +125,5 @@ export const homeContent = {
     whatsappCta: "راسلنا على واتساب",
     showMap: "عرض الخريطة",
     openMaps: "افتح في Google Maps",
-  },
-
-  whyPeopleCome: {
-    title: "لماذا يقصدنا الناس؟",
-    text: "يقصدنا الزبناء لأسباب مختلفة، منها: [للتأكيد: أكثر 5 أسباب]. نقوم بتشخيص حالتك أولاً ونخبرك بصراحة إن كانت الحجامة مناسبة لك أم لا.",
   },
 } as const;

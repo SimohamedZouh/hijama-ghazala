@@ -15,7 +15,7 @@ export const hijamaPageContent = {
   hero: {
     title: "الحجامة",
     summary: hijamaService.summary,
-    photo: "[صورة حقيقية: الأدوات المغلّفة]",
+    photo: "/images/outils/tool-7.jpg",
     pills: [hijamaDetails.price, hijamaDetails.duration, "قدوم مباشر بدون حجز"] as const,
     bookCta: "احجز موعدك",
     whatsappCta: "تواصل عبر واتساب",
