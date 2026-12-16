@@ -45,7 +45,7 @@ export const hijamaPageContent = {
   marks: {
     title: "الآثار بعد الجلسة",
     text: hijamaDetails.marks,
-    clothingNote: "[للتأكيد: هل يُنصح بلباس معيّن؟]",
+    clothingNote: "يُنصح بارتداء لباس فضفاض ومريح يسهل كشف الظهر أثناء الجلسة.",
   },
   contraindications: {
     title: "لا يُنصح بالحجامة لـ",
