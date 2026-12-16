@@ -84,7 +84,32 @@ export const siteConfig = {
     googleRating: 5.0,
     googleCount: "+30",
     url: "https://maps.app.goo.gl/WeinkwD6Nzmowr3c6",
-    items: [] as readonly { author: string; text: string }[], // لا تُعرض إلا تقييمات حقيقية من Google بإذن أصحابها — لا اختراع
+    items: [
+      {
+        author: "Ayoub El farissi",
+        text: "Excellent experience! A highly professional and skilled Hijama (cupping therapy) practitioner. He is very knowledgeable, attentive, and respectful, and he takes great care to ensure comfort, hygiene, and safety throughout the session. His professionalism and dedication truly stand out. Highly recommended to anyone looking for quality Hijama therapy and excellent service! Wishing him continued success!",
+      },
+      {
+        author: "Agaygou Marwan",
+        text: "Une expérience absolument merveilleuse ! J'ai bénéficié d'une séance de ventouses, d'un massage et d'un soin aux serviettes chaudes, et l'expérience a été plus qu'excellente. L'accueil était chaleureux, le service impeccable.",
+      },
+      {
+        author: "Abdo Abdel",
+        text: "Monsieur Said est un homme aimable, professionnel et respectueux. Franchement, j'ai visité plusieurs centres, mais celui-ci est de loin le meilleur pour moi. Je lui souhaite le meilleur.",
+      },
+      {
+        author: "Zahid Mustapha",
+        text: "Que Dieu le bénisse ! Monsieur Said est un homme bon, et l’expérience dans son centre est excellente. Le service est professionnel et les lieux sont impeccables. Pour quiconque souhaite bénéficier d’une thérapie par ventouses et prendre soin de sa santé, ce centre reste le meilleur choix.",
+      },
+      {
+        author: "زائر عبر Google",
+        text: "J'ai emmené mon père au centre de ventouses Abu Awais et, honnêtement, ce fut une excellente expérience, grâce à Dieu. Nous avons reçu un accueil chaleureux, d'excellents soins et mon père a été très bien pris en charge.",
+      },
+      {
+        author: "Kamal Kamal",
+        text: "Service excellent, bonne chance à vous !",
+      },
+    ] as readonly { author: string; text: string }[], // تقييمات حقيقية من Google Maps
   },
 
   disclaimer:

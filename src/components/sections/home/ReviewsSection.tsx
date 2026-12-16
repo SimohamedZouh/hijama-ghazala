@@ -36,24 +36,53 @@ export function ReviewsSection() {
           </ButtonLink>
         </div>
 
-        {items.length > 0 && (
-          <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
-            {items.map((item) => (
-              <article
-                key={`${item.author}-${item.text.slice(0, 20)}`}
-                className="w-[85%] shrink-0 snap-start rounded-[8px] border border-line bg-paper-2 p-6 sm:w-[46%] lg:w-[32%]"
-              >
+        <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
+          {items.map((item) => (
+            <article
+              key={`${item.author}-${item.text.slice(0, 20)}`}
+              className="flex w-[85%] shrink-0 snap-start flex-col justify-between rounded-[8px] border border-line bg-paper-2 p-6 sm:w-[46%] lg:w-[32%]"
+            >
+              <div>
                 <div className="mb-4 flex items-center gap-1 text-gold" aria-hidden="true">
                   {[0, 1, 2, 3, 4].map((s) => (
                     <Star key={s} className="size-4 fill-gold" strokeWidth={1.5} />
                   ))}
                 </div>
-                <p className="text-base text-ink/85">{item.text}</p>
-                <p className="mt-3 font-display text-sm font-bold text-teal">{item.author}</p>
-              </article>
-            ))}
-          </div>
-        )}
+                <p dir="auto" className="text-base leading-relaxed text-ink/90">
+                  {item.text}
+                </p>
+              </div>
+              <div className="mt-5 flex items-center justify-between gap-2 border-t border-gold/30 pt-3">
+                <p dir="auto" className="font-display text-sm font-bold text-teal">
+                  {item.author}
+                </p>
+                <span className="text-xs text-ink/60">{reviews.sourceLabel}</span>
+              </div>
+            </article>
+          ))}
+
+          <article className="flex w-[85%] shrink-0 snap-start flex-col items-center justify-center rounded-[8px] border border-gold/60 bg-teal-deep p-6 text-center text-paper sm:w-[46%] lg:w-[32%]">
+            <div className="flex items-center gap-1 text-gold" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((s) => (
+                <Star key={s} className="size-5 text-gold" strokeWidth={1.5} />
+              ))}
+            </div>
+            <h3 className="mt-4 font-display text-2xl font-bold text-paper">
+              {reviews.inviteTitle}
+            </h3>
+            <p className="mt-2 max-w-xs text-sm leading-relaxed text-paper/85">
+              {reviews.inviteText}
+            </p>
+            <ButtonLink
+              href={siteConfig.reviews.url}
+              variant="outline"
+              external
+              className="mt-6 border-gold bg-gold/15 text-paper hover:bg-gold/25"
+            >
+              {reviews.inviteCta}
+            </ButtonLink>
+          </article>
+        </div>
       </Container>
     </Section>
   );

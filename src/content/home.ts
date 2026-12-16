@@ -102,7 +102,11 @@ export const homeContent = {
   reviews: {
     rating: "5.0",
     countLine: "+30 تقييم على Google",
+    sourceLabel: "تقييم على Google",
     cta: "شاهد كل التقييمات على Google",
+    inviteTitle: "هل زرت مركزنا؟",
+    inviteText: "يسعدنا أن تشارك تجربتك وتترك تقييمك على Google Maps.",
+    inviteCta: "اترك تقييمك على Google",
   },
 
   ourikaSection: {
