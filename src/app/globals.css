@@ -56,6 +56,7 @@ h6 {
   font-family: var(--font-reem-kufi), serif;
   color: #0b5563;
   line-height: 1.35;
+  
 }
 
 /* Utilitaires charte « عطّار من الأطلس » */
@@ -101,4 +102,141 @@ h6 {
   margin: 0 0.5rem;
   min-width: 1rem;
   height: 0.8em;
+}
+
+/* Contour vectoriel clair pour préserver la lisibilité sur fond illustré */
+.text-halo {
+  -webkit-text-stroke: 3.5px #f3ede2;
+  paint-order: stroke fill;
+}
+
+/* Apparition douce au défilement */
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero {
+  animation: hero-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes topo-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, -6px, 0) scale(1.015);
+  }
+}
+
+.animate-topo {
+  animation: topo-drift 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes moon-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.06);
+  }
+}
+
+.animate-moon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: moon-pulse 6s ease-in-out infinite;
+}
+
+@keyframes khatam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-khatam {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: khatam-spin 90s linear infinite;
+}
+
+@keyframes wa-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+}
+
+.wa-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1.5px solid #25d366;
+  pointer-events: none;
+  animation: wa-ring 2.8s ease-out infinite;
+}
+
+@keyframes details-fade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+details[open] > *:not(summary) {
+  animation: details-fade 0.28s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="pending"] {
+    opacity: 1;
+    transform: none;
+  }
+  [data-reveal="visible"] {
+    transition: none;
+  }
+  .animate-hero,
+  .animate-topo,
+  .animate-moon,
+  .animate-khatam,
+  .wa-pulse::after,
+  details[open] > *:not(summary) {
+    animation: none;
+  }
 }

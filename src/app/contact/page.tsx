@@ -23,10 +23,14 @@ export default function ContactPage() {
       <section className="relative overflow-hidden bg-[#C9DCDC]">
         <MountainRidges className="pointer-events-none absolute inset-0 h-full w-full" />
         <Container className="relative z-10 pb-36 pt-14 text-center md:pb-48 md:pt-20">
-          <h1 className="text-4xl font-bold text-teal-deep md:text-5xl">{hero.title}</h1>
-          <p className="mx-auto mt-3 max-w-2xl text-lg font-medium text-teal-deep/90">
-            {hero.subtitle}
-          </p>
+          <div className="animate-hero mx-auto max-w-2xl rounded-[8px] border border-gold/70 bg-paper/92 px-6 py-6 md:px-10 md:py-8">
+            <h1 className="text-halo text-4xl font-bold text-teal-deep md:text-5xl">
+              {hero.title}
+            </h1>
+            <p className="text-halo mx-auto mt-3 max-w-xl text-lg font-medium text-ink">
+              {hero.subtitle}
+            </p>
+          </div>
         </Container>
       </section>
 

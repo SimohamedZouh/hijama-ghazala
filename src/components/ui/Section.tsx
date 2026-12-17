@@ -1,5 +1,6 @@
 import React from "react";
 import { cn } from "@/lib/cn";
+import { Reveal } from "@/components/ui/Reveal";
 
 interface SectionProps extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode;
@@ -15,7 +16,7 @@ export function Section({
 }: SectionProps) {
   return (
     <Component className={cn("relative py-14 md:py-20", className)} {...props}>
-      {children}
+      {Component === "section" ? <Reveal>{children}</Reveal> : children}
     </Component>
   );
 }

@@ -21,7 +21,7 @@ export function HeroSection() {
       <Container className="relative z-10">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Colonne texte (droite en RTL) */}
-          <div className="lg:col-span-7">
+          <div className="animate-hero lg:col-span-7">
             <h1 className="text-3xl font-bold leading-snug text-teal md:text-5xl md:leading-tight">
               {hero.title}
             </h1>

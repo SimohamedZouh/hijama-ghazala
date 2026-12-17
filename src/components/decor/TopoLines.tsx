@@ -61,7 +61,7 @@ export function TopoLines({ tone = "gold", className = "" }: TopoLinesProps) {
       viewBox="0 0 1280 640"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
+      className={`animate-topo pointer-events-none absolute inset-0 h-full w-full ${className}`}
     >
       {paths.map((d, index) => (
         <path

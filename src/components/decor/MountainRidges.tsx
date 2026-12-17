@@ -100,6 +100,7 @@ export function MountainRidges({ className }: MountainRidgesProps) {
           stroke="#B08D3C"
           strokeOpacity="0.35"
           strokeWidth="1.2"
+          className="animate-moon"
         />
         <circle cx="1120" cy="115" r="46" fill="#F3EDE2" fillOpacity="0.85" />
 

@@ -81,20 +81,22 @@ export function RuqyaArchIllustration({
           strokeOpacity="0.22"
           strokeWidth="1"
         />
-        {rosetteAngles.map((angle, idx) => (
-          <rect
-            key={angle}
-            x="-44"
-            y="-44"
-            width="88"
-            height="88"
-            transform={`rotate(${angle})`}
-            fill="none"
-            stroke={idx % 2 === 0 ? "#B08D3C" : "#0B5563"}
-            strokeOpacity={idx % 2 === 0 ? 0.55 : 0.35}
-            strokeWidth="1.1"
-          />
-        ))}
+        <g className="animate-khatam">
+          {rosetteAngles.map((angle, idx) => (
+            <rect
+              key={angle}
+              x="-44"
+              y="-44"
+              width="88"
+              height="88"
+              transform={`rotate(${angle})`}
+              fill="none"
+              stroke={idx % 2 === 0 ? "#B08D3C" : "#0B5563"}
+              strokeOpacity={idx % 2 === 0 ? 0.55 : 0.35}
+              strokeWidth="1.1"
+            />
+          ))}
+        </g>
         <circle
           cx="0"
           cy="0"
